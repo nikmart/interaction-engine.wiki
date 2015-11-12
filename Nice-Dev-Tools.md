@@ -17,7 +17,7 @@ While you can use `scp` to transfer files, I find it a lot easier to use a GUI t
 
 http://fetchsoftworks.com
 
-`Cyberduck` looks like another nice option. I haven't used it, but it look pretty good.
+`Cyberduck` looks like another nice option. I haven't used it, but it looks pretty good. Seems like it is free to use an unregistered version.
 
 https://cyberduck.io/?l=en
 
