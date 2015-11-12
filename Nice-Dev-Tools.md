@@ -13,11 +13,13 @@ https://atom.io
 https://atom.io/packages/remote-edit
 
 ### Remote file transfer
-While you can use `scp` to transfer files, I find it a lot easier to use a GUI tool. `Fetch` is a nice, tool to allow you to remotely connect to and browse the RPi's file system. You can also easily copy and paste file using drag n drop.
+While you can use `scp` to transfer files, I find it a lot easier to use a GUI tool. `Fetch` is a nice, tool to allow you to remotely connect to and browse the RPi's file system. You can also easily copy and paste file using drag n drop. It isn't free, but sometimes you need to pay for nice software.
 
 http://fetchsoftworks.com
 
-There is also Filezilla, although it seems that the sourceforge code may have been compromised and have malware bundled.
+`Cyberduck` looks like another nice option. I haven't used it, but it look pretty good.
+
+https://cyberduck.io/?l=en
 
 ### Finding and setting up your Pi
 
