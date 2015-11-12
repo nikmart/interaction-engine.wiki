@@ -7,7 +7,7 @@
 
 2. Connect the RPi into a local router and connect your PC to that router
 
-- SSH into the RPi using ssh pi@raspberrypi (the default hostname for a new Rasbian install is raspberry)
+- SSH into the RPi using ssh pi@raspberrypi (the default hostname for a new Rasbian install is raspberry) *you may also want to try raspberrypi.local if it doesn't connect*
 
 - Run sudo raspi-config to:
     - Expand the file system
@@ -25,4 +25,21 @@
 
 - Run `sudo apt-get upgrade` to upgrade the packages
 
-With all of these steps, you should have a ready to go, updated, new RPi with your own hostname that you can connect to via Ethernet
+With all of these steps, you should have a ready to go, updated, new RPi with your own hostname that you can connect to via Ethernet.
+
+You can reboot your Pi using `sudo reboot`.
+
+**IMPORTANT: SHUT DOWN PI CORRECTLY TO AVOID CORRUPTING FILE SYSTEM**
+When you want to shut your Pi down, use `sudo halt`.
+
+### Alternate way to setup a new Pi - Adafruit PiFinder + Occidentalis
+
+Use Adafruit's great Occidentalis package and their awesome PiFinder to setup.
+
+With your Pi connected to an ethernet and with a fresh base image, use the PiFinder software to find the Pi. Then, bootstrap your pi by giving it a unique hostname, and setting up the WiFi settings. This also has the benefit of installing node.js for us so we will be ready to go without needing to install node on it's own.
+
+Run the bootstrap and you should be good to go after a reboot.
+
+More instructions here:
+
+https://github.com/adafruit/Adafruit-Pi-Finder#adafruit-raspberry-pi-finder
