@@ -1,6 +1,8 @@
 ### Getting node for free with Adafruit Occidentalis
 
-You get `node` for free if you use Adafruit's Occedentalis. Either bootstrap you pi using the PiFinder app on you computer, or `apt-get occidentals` to set up your system with many dev tools, including `node`.
+You get `node` for free if you use Adafruit's Occedentalis. Either bootstrap you pi using the PiFinder app on you computer, or `apt-get occidentalis` to set up your system with many dev tools, including `node`.
+
+https://learn.adafruit.com/apt-adafruit-com/installing-packages
 
 ### Installing and setting up node.js if you want version 4.2.1
 
