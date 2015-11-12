@@ -56,6 +56,8 @@ sudo dd if=/dev/rdisk3 of=IxE_101015.img ibs=32k obs=32k conv=sync,noerror
 
 This will get an uncompressed image of the Raspbian install on the SD card with all of our source code. The transfer takes a few minutes, so sit back until the download is complete.
 
+Note the `rdisk`. The r means raw file blocks, which will make the transfer much faster.
+
 ### Loading a single image to an SD card using `Flash`
 With our custom image file in hand, we can load the a new SD card with new settings.
 
@@ -93,3 +95,13 @@ flash --hostname ixe-00 --ssid ChairBot --password charibot@CDR IxE_091015.img
 With the specific image, and settings we want to load.
 
 The flashing will take some time (~10 - 15 min on USB 2 with a 7.8GB image).
+
+Once the card is loaded, we can unmount and install in our RPi and discover it using the given hostname.
+
+```sh
+ping ixe-00.local
+ssh pi@ixe-00.local
+```
+### Potential Troubles
+
+One thing to note is the size of your image and the size of your SD card. The first time I tried this, I copied my expanded OS from a SanDisk 8GB SD card. When I went to load it on a Kingston 8GB SD card the image would not boot. The issue seems to have been that the two SD cards were slightly different sizes and specifically, the SanDisk was a little larger than the Kingston card. I rebuilt my image from the ground up on the Kingston and then was able to clone it to other identical cards without issue. In the future I plan to on expand to the card size -1GB so that everything works on the similar size card.

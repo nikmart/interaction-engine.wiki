@@ -35,7 +35,7 @@ This guide will show how to setup a toolchain to compile and upload Arduino prog
   }
   ```
 
-4. Plug in your Arduino and see what port it is one using `ls /dev/tty*`. In my case the Arduino is `/dev/ttyUSB0`
+4. Plug in your Arduino and see what port it is one using `ls /dev/tty*`. In my case the Arduino is `/dev/ttyACM0` for the Arduino Pro Micro I am using.
 
 5. Create the makefile
 
@@ -44,8 +44,8 @@ This guide will show how to setup a toolchain to compile and upload Arduino prog
   ```
 
   ```cmake
-  BOARD_TAG = uno
-  ARDUINO_PORT = /dev/ttyUSB0
+  BOARD_TAG = micro
+  ARDUINO_PORT = /dev/ttyACM0
   ARDUINO_LIBS =
   ARDUINO_DIR = /usr/share/arduino
   include ../Arduino.mk
