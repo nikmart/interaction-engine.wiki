@@ -1,4 +1,8 @@
-### Installing and setting up node.js
+### Getting node for free with Adafruit Occidentalis
+
+You get `node` for free if you use Adafruit's Occedentalis. Either bootstrap you pi using the PiFinder app on you computer, or `apt-get occidentals` to set up your system with many dev tools, including `node`.
+
+### Installing and setting up node.js if you want version 4.2.1
 
 *This is a guide for setting up node.js on Raspian Jessie*
 
