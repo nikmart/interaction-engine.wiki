@@ -12,7 +12,7 @@ Basically, you can edit file located on the RPi from your PC, which is a lot eas
 https://atom.io
 https://atom.io/packages/remote-edit
 
-### Remote file transfer
+### Remote file transfer - Cyberduck
 While you can use `scp` to transfer files, I find it a lot easier to use a GUI tool. `Fetch` is a nice, tool to allow you to remotely connect to and browse the RPi's file system. You can also easily copy and paste file using drag n drop. It isn't free, but sometimes you need to pay for nice software.
 
 http://fetchsoftworks.com
@@ -21,7 +21,7 @@ http://fetchsoftworks.com
 
 https://cyberduck.io/?l=en
 
-### Finding and setting up your Pi
+### Finding and setting up your Pi - PiFinder
 
 Adafruit's PiFinder software makes setting up headless RPi's a little easier and allows you to change the hostname, set wifi settings, and install lots of developer tools on the RPi with a fresh OS install.
 
