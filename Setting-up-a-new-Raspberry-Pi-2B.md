@@ -43,3 +43,8 @@ Run the bootstrap and you should be good to go after a reboot.
 More instructions here:
 
 https://github.com/adafruit/Adafruit-Pi-Finder#adafruit-raspberry-pi-finder
+
+### Troubleshooting note:
+We have found that sometimes the WiFi does not come up after you change the wifi settings with `occidentalis.txt`. If you boot up and then plug in the wifi, or unplug and plug in the wifi adapter after the system is booted it seems to come back online.
+
+(We think that something is happening in startup where the wifi adapter does not get initialized on startup after we change wifi settings)
