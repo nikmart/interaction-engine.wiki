@@ -90,7 +90,7 @@ The SD card in this case is in `/dev/disk2`. **SUPER IMPORTANT: Make sure you kn
 Now that we are ready to go, we can use the command:
 
 ```sh
-flash --hostname ixe-00 --ssid ChairBot --password charibot@CDR IxE_091015.img
+flash --hostname ixe-00 --ssid ChairBot --password chairbot@CDR IxE_091015.img
 ```
 With the specific image, and settings we want to load.
 
