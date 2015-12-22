@@ -51,7 +51,7 @@ To do this on the Mac, we will use `dd`
 ```sh
 cd ~/Desktop
 diskutil unmountDisk /dev/disk3
-sudo dd if=/dev/rdisk3 of=IxE_101015.img ibs=32k obs=32k conv=sync,noerror
+sudo dd if=/dev/rdisk3 of=IxE_101015.img
 ```
 
 This will get an uncompressed image of the Raspbian install on the SD card with all of our source code. The transfer takes a few minutes, so sit back until the download is complete.
