@@ -374,3 +374,28 @@ For me it is "ixe-05.local:8000"
 Now you should see a webpage that looks like this and changes from black to white when you press teh button on the Arduino. You should also be able to click the LEF on and off buttons to turn the LED on and off!
 
 At this point you now have hardware controlling the web, and the web controlling hardware!
+
+You should also be able to see the messages in the terminal, like this:
+
+```shell
+pi@ixe-05 ~/helloYou $ node server.js /dev/ttyACM0
+listening on *:8000
+a user connected
+a user connected
+data: light
+data: dark
+data: light
+data: dark
+data: light
+data: dark
+data: light
+data: dark
+data: light
+data: dark
+ledOFF
+ledON
+ledOFF
+ledON
+ledOFF
+ledON
+```
