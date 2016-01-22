@@ -5,7 +5,7 @@ This walkthrough will give you a set of the terminal commands to get you through
 ## Log on to your Raspberry Pi
 With the Raspberry Pi (RPi) connected to the WiFi, we will ssh into the system so that we can control the computer via out local terminal.
 
-First, `ping` the system to make sure it is online (if not troubleshoot to get it online). Remember your Pi will be named something like `ixe##` where the number corresponds to the number on the SD card. You can use `control + C` to exit the ping (this looks like `^C` in the terminal).
+First, `ping` the system to make sure it is online (if not troubleshoot to get it online). Remember your Pi will be named something like `ixe##` where the number corresponds to the number on the SD card (ex: ixe01, ixe04, ixe11). You can use `control + C` to exit the ping (this looks like `^C` in the terminal).
 
 ```shell
 nik@DN51sk9s:~$ ping ixe-05.local
@@ -401,5 +401,16 @@ ledON
 ledOFF
 ledON
 ```
+
+To shut down the server, type `control + C` int her terminal.
+
+```shell
+ledOFF
+ledON
+^C
+pi@ixe-05 ~/helloYou $
+```
 # Code Explanation
-Now, lets take a looks at the code
+We can look at a visual explanation of how the system is working in the diagram below.
+
+[[images/IxE_Explanation.gif]]

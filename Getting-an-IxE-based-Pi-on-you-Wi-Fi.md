@@ -1,4 +1,4 @@
-# Connecting your Pi to Wi-Fi
+# Connecting your IxE to Wi-Fi
 
 If you have dowloaded an are using the IxE OS on you Raspberry Pi you can get onto Wi-Fi by modifying a .txt file on the SD card.
 
