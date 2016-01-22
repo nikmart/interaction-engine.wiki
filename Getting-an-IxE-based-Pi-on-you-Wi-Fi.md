@@ -40,6 +40,12 @@ PING ixe-05.local (192.168.1.110): 56 data bytes
 
 If you get good `ping` messages back like above, your Pi is connected!
 
+You can now connect to your Pi using `ssh` and start building your project!
+
+```
+ssh pi@ixe05.local
+```
+
 ## Troubleshooting
 
 1. If the Pi is not on the network, but is booted, try to unplug the Wi-Fi adapter and then plug it back in. Sometimes when you change the settings the new settings do not get set before the Wi-Fi adapter uses the old settings.
