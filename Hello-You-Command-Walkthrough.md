@@ -375,7 +375,7 @@ Now you should see a webpage that looks like this and changes from black to whit
 
 At this point you now have hardware controlling the web, and the web controlling hardware!
 
-[[images/helloYouScreen.gif]]
+[[images/helloYouScreens.gif]]
 
 You should also be able to see the messages in the terminal, like this:
 
