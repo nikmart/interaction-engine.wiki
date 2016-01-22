@@ -127,7 +127,7 @@ In this example, we will have a button connected to an Arduino attached to the R
 
 For this example, we will need this circuit, with the button connected to `pin 5` and the LED connected to `pin 10`.
 
-[insert picture of schematic]
+[[images/helloYouCircuit.png]]
 
 ### Uploading the Arduino code
 With the circuit built, we will need to program the Arduino. You can do this with your laptop and Arduino IDE if you want. But for now, we would like to show you a tool for compiling and uploading code from the command line called ArduinoMK. This is useful for doing over the air updates to your code and means you don't have to unplug or uninstall your Arduino each time you want to change the firmware. This is really nice when you have it embedded into a project.
@@ -401,3 +401,5 @@ ledON
 ledOFF
 ledON
 ```
+# Code Explanation
+Now, lets take a looks at the code
