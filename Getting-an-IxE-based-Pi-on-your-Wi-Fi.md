@@ -40,7 +40,7 @@ PING ixe-05.local (192.168.1.110): 56 data bytes
 
 If you get good `ping` messages back like above, your IxE is connected!
 
-You can now connect to your IxE using `ssh` and start building your project!
+You can now connect to your IxE using `ssh` and start building your project! Password: raspberry
 
 ```
 ssh pi@ixe05.local
