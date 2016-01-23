@@ -417,3 +417,11 @@ pi@ixe-05 ~/helloYou $
 We can look at a visual explanation of how the system is working in the diagram below.
 
 [[images/IxE_Explanation.gif]]
+
+## Shutting Down your IxE
+
+It is important that you shut down your IxE properly to avoid damaging the filesystem. To shutdown, use the `halt` command.
+
+```shell
+sudo halt
+```
