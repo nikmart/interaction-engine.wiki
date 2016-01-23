@@ -346,7 +346,7 @@ avrdude done.  Thank you.
 make[1]: Leaving directory '/home/pi/sketchbook/helloYouSketch'
 ```
 
-Now that the Arduion code is uploaded, you should see your LED is off. Now, lets connect it to the webserver and our webpage.
+Now that the Arduino code is uploaded, you should see your LED is off. Now, lets connect it to the webserver and our webpage.
 
 ## Running the webserver with node.js
 For this project we are using node.js to create a webserver. Node.js is basically how you run javascript on the server, or server-side javascript. There is a wide community building lot of great open source add on for node.js that make it really easy to do lots of interactive things. For now we will run the webserver and see how our projects works.
