@@ -284,9 +284,6 @@ If everything work, you should see the above output and your Arduino to should f
 Now that we know the Arduino is working and we can upload code (which also means our USB communication is working!) lets upload the `helloYou` sketch.
 
 ```shell
-pi@ixe-05 ~/sketchbook $ cd helloYouSketch/
-pi@ixe-05 ~/sketchbook/helloYouSketch $ cd ..
-pi@ixe-05 ~/sketchbook $ cd blink/
 pi@ixe-05 ~/sketchbook/blink $ cd ..
 pi@ixe-05 ~/sketchbook $ cd helloYouSketch/
 pi@ixe-05 ~/sketchbook/helloYouSketch $ ls
