@@ -2,10 +2,10 @@
 
 This walkthrough will give you a set of the terminal commands to get you through the "Hello You" example.
 
-## Log on to your Raspberry Pi
-With the Raspberry Pi (RPi) connected to the WiFi, we will ssh into the system so that we can control the computer via out local terminal.
+## Log on to your Interaction Engine
+With the IxE connected to the WiFi, we will ssh into the system so that we can control the computer via your local terminal.
 
-First, `ping` the system to make sure it is online (if not troubleshoot to get it online). Remember your Pi will be named something like `ixe##` where the number corresponds to the number on the SD card (ex: ixe01, ixe04, ixe11). You can use `control + C` to exit the ping (this looks like `^C` in the terminal).
+First, `ping` the system to make sure it is online (if not troubleshoot to get it online). Remember your IxE will be named something like `ixe##` where the number corresponds to the number on the SD card (ex: ixe01, ixe04, ixe11). You can use `control + C` to exit the ping (this looks like `^C` in the terminal).
 
 ```shell
 nik@DN51sk9s:~$ ping ixe-05.local
@@ -21,7 +21,7 @@ PING ixe-05.local (192.168.2.2): 56 data bytes
 round-trip min/avg/max/stddev = 0.467/0.576/0.720/0.103 ms
 ```
 
-Now, we will ssh into the RPi. Password: `raspberry`
+Now, we will ssh into the IxE. Password: `raspberry`
 
 ```shell
 nik@Nikolass-MacBook-Pro:~$ ssh pi@ixe-05.local
@@ -46,7 +46,7 @@ Last login: Thu Jan 21 06:35:13 2016 from fe80::e4d:e9ff:fe98:f384%eth0
 pi@ixe-05 ~ $
 ```
 
-Once you are signed in, your terminal will now be the terminal for the RPi. You can tell this by looking at the user and hostname at the beginning of each line, which should now look like:
+Once you are signed in, your terminal will now be the terminal for the IxE. You can tell this by looking at the user and hostname at the beginning of each line, which should now look like:
 
 ```shell
 pi@ixe-05 ~ $
@@ -121,9 +121,9 @@ Downloads  Music                Pictures      sketchbook
 ```
 
 ## Running the "Hello You" example
-Before we dive into the code and what it does, lets get the "Hello You" running so you can see how the webpage interacts with the hardware and visa versa.
+Before we dive into the code and what it does, lets get the "Hello You" example running so you can see how the webpage served from the IxE interacts with hardware connected to the IxE and visa versa.
 
-In this example, we will have a button connected to an Arduino attached to the RPi via a USB cable change the background color of our webpage. Then we can use a button on the webpage to turn an LED on the Arduino on and off.
+In this example, we will have a button connected to an Arduino attached to the IxE via a USB cable change the background color of our webpage. Then we can use a button on the webpage to turn an LED on the Arduino on and off.
 
 For this example, we will need this circuit, with the button connected to `pin 5` and the LED connected to `pin 10`.
 
@@ -132,7 +132,7 @@ For this example, we will need this circuit, with the button connected to `pin 5
 ### Uploading the Arduino code
 With the circuit built, we will need to program the Arduino. You can do this with your laptop and Arduino IDE if you want. But for now, we would like to show you a tool for compiling and uploading code from the command line called ArduinoMK. This is useful for doing over the air updates to your code and means you don't have to unplug or uninstall your Arduino each time you want to change the firmware. This is really nice when you have it embedded into a project.
 
-For now, we will just upload the prebuilt code.
+For now, we will just upload prebuilt code.
 
 In the `home` directory there is a `sketchbook` directory that is are Arduino sketchbook. Lets change directories and list the contents.
 
