@@ -374,7 +374,7 @@ Now, you can go to you web browser and type your hostname:8000 in the address ba
 
 For me it is "ixe-05.local:8000"
 
-Now you should see a webpage that looks like this and changes from black to white when you press the button on the Arduino. You should also be able to click the LEF on and off buttons to turn the LED on and off!
+Now you should see a webpage that looks like this and changes from black to white when you press the button connected through the Arduino. You should also be able to click the LED on and off buttons to turn the LED on and off!
 
 At this point you now have hardware controlling the web, and the web controlling hardware!
 
@@ -405,7 +405,7 @@ ledOFF
 ledON
 ```
 
-To shut down the server, type `control + C` int her terminal.
+To shut down the server, type `control + C` in the terminal.
 
 ```shell
 ledOFF
