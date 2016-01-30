@@ -86,7 +86,7 @@ helloYouSketch  node_modules  package.json  public  README.md  server.js
 ```
 This shows us what is in the helloYou directory, but our working directory is still the 'home' directory.
 
-### 1. Change directory
+### 2. Change directory
 To change the working directory, type `cd directory-name`
 
 ```shell
@@ -114,7 +114,7 @@ client.js  index.html
 ```
 We can see two files here, `client.js` and `index.html`. `client.js` will control the interactivity and messaging for our webpage. `index.html` is the webpage markup or content of the page.
 
-### 1. Return to higher level directory
+### 3. Return to higher level directory
 
 To move up 1 level in the directory use `cd ..` where the `..` means up one level. You can list the files to check you are in the correct directory.
 
@@ -127,7 +127,7 @@ helloYouSketch  node_modules  package.json  public  README.md  server.js
 ```
 
 
-### 1. Jump to arbitrary directory
+### 4. Jump to arbitrary directory
 
 Though we often traverse the directory structure by going into and out of directories one level at a time, we can actually jump to any directory if we know the complete path or the path relative to the 'home' directory.
 
@@ -136,7 +136,7 @@ pi@ixe-05 ~/helloYou $ cd sketchbook/blink
 pi@ixe-05 ~/sketchbook/blink $ ls
 blink.ino  build-micro  makefile
 ```
-### 1. Show absolute path
+### 5. Show absolute path
 
 If you get lost, you can type 'pwd' to get a listing of your absolute path in the directory structure.
 
@@ -144,7 +144,7 @@ If you get lost, you can type 'pwd' to get a listing of your absolute path in th
 pi@ixe-05 ~/sketchbook/blink $ pwd
 /home/pi/sketchbook/blink
 ```
-### 1. Show what is in a file
+### 6. Show what is in a file
 
 You can type 'cat [filename]' to look into a text file.
 
@@ -164,7 +164,7 @@ void loop() {
   delay(1000);
 }
 ```
-### 1. Change to home directory
+### 7. Change to home directory
 To get back to the home directory no matter where you are in the file structure, you can just type `cd` without a `path` (the location of the directory you would like to change to) or `cd ~`
 
 ```shell
@@ -178,7 +178,7 @@ Documents  ixe-project-base     oldconffiles  python_games
 Downloads  Music                Pictures      sketchbook  
 ```
 
-###1. Other Unix commands
+###8. Other Unix commands
 [Here](https://ubuntudanmark.dk/filer/fwunixref.pdf) is a Unix cheatsheet that shows other basic commands worth knowing about.
 
 ## Running the "Hello You" example
@@ -192,7 +192,7 @@ For this example, we will need this circuit, with the button connected to `pin 5
 
 [[images/helloYouCircuit.png]]
 
-### 1.  Uploading the Arduino code
+### 2.  Find Arduino sketch file
 With the circuit built, we will need to program the Arduino. You can do this with your laptop and Arduino IDE if you want. But for now, we would like to show you a tool for compiling and uploading code from the command line called ArduinoMK. This is useful for doing over the air updates to your code and means you don't have to unplug or uninstall your Arduino each time you want to change the firmware. This is really nice when you have it embedded into a project.
 
 For now, we will just upload prebuilt code.
@@ -216,6 +216,8 @@ blink.ino  build-micro  makefile
 
 Inside you will see `blink.ino` and `makefile`. ArduinoMK uses `make` to compile and upload our projects. The `blink.ino` is the Arduino sketch we want to upload. The `makefile` has setting info to tell ArduinoMK what type of Arduino to compile for and what port the Arduino is on.
 
+### 3.  Check port of Arduino board.
+
 To see what port the Arduino is on we can us `ls /dev/tty*` (`*` is a wildcard, giving us al listings with anything after the `*`). In this case, the Arduino Micro we use is usually at `/dev/ttyACM*` where `*` will be a number and most of the time is 0.
 
 ```shell
@@ -225,6 +227,7 @@ pi@ixe-05 ~/sketchbook/blink $ ls /dev/ttyACM*
 
 This tells us that we have a port at `/dev/ttyACM0`, which is our Arduino. We will need to remember this later.
 
+### 4.  Check makefile.
 For now, lets just check our `makefile` to make sure to settings are correct.
 
 ```shell
@@ -238,7 +241,7 @@ include ../Arduino.mk
 
 Here we can see that board type is `micro` and the port is set correctly to `/dev/ttyACM0`. We are now ready to compile an upload our code.
 
-### Compiling Arduino Code
+### 5. Compile Arduino Code
 To compile code, use the command `make`.
 
 ```shell
@@ -273,7 +276,7 @@ mkdir -p build-micro
 
 This compiles the code and will give errors if there are some. This is actualy all the same output you would get if you used your Arduino IDE in verbose mode and looked at all the output in the bottom window.
 
-### Uploading Arduino code
+### 6. Flash the Arduino hardware with the compiled Arduino Blink sketch
 Now, lets upload the code using `make upload`.
 
 ```shell
@@ -337,7 +340,7 @@ make[1]: Leaving directory '/home/pi/sketchbook/blink'
 
 If everything works, you should see the above output and your Arduino to should flash while programming and then start to blink the LED once per second.
 
-### Uploading the helloYou project
+### 7. Flash the Arduino hardware with the compiled Arduino helloYou sketch
 Now that we know the Arduino is working and we can upload code (which also means our USB communication is working!) lets upload the `helloYou` sketch.
 
 ```shell
@@ -403,7 +406,7 @@ avrdude done.  Thank you.
 make[1]: Leaving directory '/home/pi/sketchbook/helloYouSketch'
 ```
 
-Now that the Arduino code is uploaded, you should see your LED is off. Now, lets connect it to the webserver and our webpage.
+Now that the Arduino code is uploaded, you should see your LED is off (because it isn't running the Blink sketch anymore). Now, let's connect it to the webserver and our webpage.
 
 ## Running the webserver with node.js
 For this project we are using node.js to create a webserver. Node.js is basically how you run javascript on the server, or server-side javascript. There is a wide community building lot of great open source add on for node.js that make it really easy to do lots of interactive things. For now we will run the webserver and see how our projects works.
