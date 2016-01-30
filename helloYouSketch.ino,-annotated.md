@@ -1,4 +1,4 @@
-(<- back to [Understanding-Hello-You])
+<-- back to [Understanding Hello You](Understanding-Hello-You)
 ##helloYouSketch.ino
 
 ```C++
@@ -51,3 +51,5 @@ void loop() {
 }
 ```
 **_Button check._** This code attends to changes on the voltage on the 'button' pin. If the voltage on that pin goes high, it sends a serial message 'light' to the RPi. If the voltage goes low, it sends the message 'dark'. Note that this buttoncode does not feature debouncing.
+
+<-- back to [Understanding Hello You](Understanding-Hello-You)
