@@ -7,21 +7,31 @@
         <meta charset="utf8"/>
         <title>Interaction Engine - Hello You!</title>
         <script src="/socket.io/socket.io.js"></script>
+        <script src="client.js"></script>
     </head>
+````
+**_inclusion of socket.io.js and client.js_**
+
+Most of the stuff here is standard html code, but the included javascripts are what enable live functions here.
+````html
+
     <body>
         <body bgcolor="#000">
         <button onclick="ledON()">LED ON</button>
-        <script src="client.js"></script>
-
         <button onclick="ledOFF()">LED OFF</button>
-        <script src="client.js"></script>
+```
+ledON() and ledOFF() are defined in the client.js file below. They get called when someone clicks the associated button on the webpage.
+````html
     </body>
 </html>
 ```
 #client.js
 ```javascript
 var socket = io();
+```
+This library explains sets up the communication with the server on the RPi.
 
+```javascript
 // send out LedOn message over socket
 function ledON() {
     socket.emit('ledON');
@@ -31,7 +41,9 @@ function ledON() {
 function ledOFF() {
     socket.emit('ledOFF');
 }
-
+```
+**_CLIENT OUTPUT._** These functions send 'ledON' and 'ledOFF' messages to the IxE server.
+````
 // read the data from the message that the server sent and change the
 // background of the webpage based on the data in the message
 socket.on('server-msg', function(msg) {
@@ -48,4 +60,5 @@ socket.on('server-msg', function(msg) {
     }
 });
 ```
+**_CLIENT INPUT. _** This changes the background color of the webpage based on messages from the IxE server.
 <-- back to [Understanding Hello You](Understanding-Hello-You)
