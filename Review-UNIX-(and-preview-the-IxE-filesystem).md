@@ -111,5 +111,14 @@ Documents  ixe-project-base     oldconffiles  python_games
 Downloads  Music                Pictures      sketchbook  
 ```
 
-###8. Other Unix commands
+###8. Super User mode
+
+###8.  Halt
+It is important that you shut down your IxE properly to avoid damaging the filesystem. To shutdown, use the `halt` command.
+
+```shell
+sudo halt
+```
+
+###10. Other Unix commands
 [Here](https://ubuntudanmark.dk/filer/fwunixref.pdf) is a Unix cheatsheet that shows other basic commands worth knowing about.
