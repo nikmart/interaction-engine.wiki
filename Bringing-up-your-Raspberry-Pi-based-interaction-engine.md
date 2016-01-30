@@ -1,7 +1,3 @@
-Before we explain how we're going to do this, we'd like to test that everyone can set up and communicate properly with their IoT device.
-
-### Setting up rPi
-
 1. Do not pull microSD card out!
 1. Press card to release
 1. Make note of the number on the card. This is your rPi's ID
