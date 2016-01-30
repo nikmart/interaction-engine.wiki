@@ -4,7 +4,7 @@
 [image]
 
 #On Windows
-(Been a long time since we've used Windows, but we've [heard good things](http://lifehacker.com/5857540/the-best-terminal-emulator-for-windows) about [Console](http://sourceforge.net/projects/console/files/).
+(Been a long time since we've used Windows, but we've [heard good things](http://lifehacker.com/5857540/the-best-terminal-emulator-for-windows) about [Console](http://sourceforge.net/projects/console/files/).)
 
 #On Linux
 
