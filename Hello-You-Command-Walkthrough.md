@@ -4,9 +4,9 @@ Welcome to the "Hello, You!" Interaction Engine Project Walkthrough. In this wal
 
 [[images/IxE_Explanation.gif]]
 
-1. 1. 1. The animation above shows all of the messages that get sent and the actions that happen to get your the physical and digital talking to each other.
+The animation above shows all of the messages that get sent and the actions that happen to get your the physical and digital talking to each other.
 
-1. 1. 1. This walkthrough will give you a set of the terminal commands to get you through the "Hello You" example.
+This walkthrough will give you a set of the terminal commands to get you through the "Hello You" example.
 
 _(Note: This Walkthrough assumes that you have a laptop and an Interaction Engine, and that they [are already on the same wifi network.](Getting-an-IxE-based-Pi-on-your-Wi-Fi)
 )_
@@ -14,7 +14,7 @@ _(Note: This Walkthrough assumes that you have a laptop and an Interaction Engin
 ## Log on to your Interaction Engine
 With the IxE connected to the WiFi, we will ssh into the system so that we can control the computer via your local terminal.
 
-###1. Verify IxE is online
+### 1. Verify IxE is online
 First, `ping` the system to make sure it is online. (If not, [troubleshoot](Getting-an-IxE-based-Pi-on-your-Wi-Fi#troubleshooting) to get it online). Remember your IxE will be named something like `ixe##` where the number corresponds to the number on the SD card (ex: ixe01, ixe04, ixe11). You can use `control + C` to exit the ping (this looks like `^C` in the terminal).
 
 ```shell
@@ -31,7 +31,7 @@ PING ixe-05.local (192.168.2.2): 56 data bytes
 round-trip min/avg/max/stddev = 0.467/0.576/0.720/0.103 ms
 ```
 
-###2.  Ssh into the IxE.
+### 2.  Ssh into the IxE.
 Password: `raspberry`
 
 ```shell
@@ -67,7 +67,7 @@ pi@ixe-05 ~ $
 
 Let's go over a couple of basic commands to help you move around the Linux filesystem. Right now, you are in your `home` directory. Directories are basically the UNIX name for a Folder. We will take a look at the file structure for our example "Hello You" project.
 
-###1.  List directory
+### 1. List directory
 To see what is in the directory you can type `ls`
 
 ```shell
