@@ -16,7 +16,7 @@ The file should look something like this
 
 ```
 # hostname for your Raspberry Pi:
-hostname=ixe04
+hostname=ixe05
 
 # basic wireless networking options:
 wifi_ssid=ChairBot
