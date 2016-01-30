@@ -289,7 +289,4 @@ ledON
 ^C
 pi@ixe-05 ~/helloYou $
 ```
-# Code Explanation
-We can look at a visual explanation of how the system is working in the diagram below.
 
-[[images/IxE_Explanation.gif]]
