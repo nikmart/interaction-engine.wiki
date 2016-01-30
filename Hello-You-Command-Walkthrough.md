@@ -67,7 +67,7 @@ pi@ixe-05 ~ $
 
 Let's go over a couple of basic commands to help you move around the Linux filesystem. Right now, you are in your `home` directory. Directories are basically the UNIX name for a Folder. We will take a look at the file structure for our example "Hello You" project.
 
-###1.  list directory
+###1.  List directory
 To see what is in the directory you can type `ls`
 
 ```shell
@@ -86,7 +86,7 @@ helloYouSketch  node_modules  package.json  public  README.md  server.js
 ```
 This shows us what is in the helloYou directory, but our working directory is still the 'home' directory.
 
-### 2. Change directory
+### 1. Change directory
 To change the working directory, type `cd directory-name`
 
 ```shell
@@ -114,7 +114,9 @@ client.js  index.html
 ```
 We can see two files here, `client.js` and `index.html`. `client.js` will control the interactivity and messaging for our webpage. `index.html` is the webpage markup or content of the page.
 
-Now, lets move up 1 level in the directory. To do this, use `cd ..` where the `..` mean up one level. You can list the files to check you are in the correct directory (I use `ls` all the time to see where I am.)
+### 1. Return to higher level directory
+
+To move up 1 level in the directory use `cd ..` where the `..` means up one level. You can list the files to check you are in the correct directory.
 
 ```shell
 pi@ixe-05 ~/helloYou/public $ cd ..
@@ -123,11 +125,50 @@ pi@ixe-05 ~/helloYou $
 pi@ixe-05 ~/helloYou $ ls
 helloYouSketch  node_modules  package.json  public  README.md  server.js
 ```
-### 3. Change to home directory
-To get back to the home directory, you can just type `cd` without a `path` (the location of the directory you would like to change to) or `..`
+
+
+### 1. Jump to arbitrary directory
+
+Though we often traverse the directory structure by going into and out of directories one level at a time, we can actually jump to any directory if we know the complete path or the path relative to the 'home' directory.
 
 ```shell
-pi@ixe-05 ~/helloYou $ cd
+pi@ixe-05 ~/helloYou $ cd sketchbook/blink
+pi@ixe-05 ~/sketchbook/blink $ ls
+blink.ino  build-micro  makefile
+```
+### 1. Show absolute path
+
+If you get lost, you can type 'pwd' to get a listing of your absolute path in the directory structure.
+
+```shell
+pi@ixe-05 ~/sketchbook/blink $ pwd
+/home/pi/sketchbook/blink
+```
+### 1. Show what is in a file
+
+You can type 'cat [filename]' to look into a text file.
+
+```shell
+pi@ixe05 ~/sketchbook/blink $ cat blink.ino
+// Blink sketch
+int led = 10;
+
+void setup(void) {
+  pinMode(led, OUTPUT);
+}
+
+void loop() {
+  digitalWrite(led, LOW);
+  delay(1000);
+  digitalWrite(led, HIGH);
+  delay(1000);
+}
+```
+### 1. Change to home directory
+To get back to the home directory no matter where you are in the file structure, you can just type `cd` without a `path` (the location of the directory you would like to change to) or `cd ~`
+
+```shell
+pi@ixe-05 ~/sketchbook/blink $ cd
 pi@ixe-05 ~ $
 
 pi@ixe-05 ~ $ ls
@@ -137,8 +178,13 @@ Documents  ixe-project-base     oldconffiles  python_games
 Downloads  Music                Pictures      sketchbook  
 ```
 
+###1. Other Unix commands
+[Here](https://ubuntudanmark.dk/filer/fwunixref.pdf) is a Unix cheatsheet that shows other basic commands worth knowing about.
+
 ## Running the "Hello You" example
-Before we dive into the code and what it does, let's get the "Hello You" example running so you can see how the webpage served from the IxE interacts with hardware connected to the IxE and visa versa.
+Let's run the "Hello You" example to see how the webpage served from the IxE interacts with hardware connected to the IxE and visa versa.
+
+###1. Build Arduino circuit on breadboard.
 
 In this example, we will have a button connected to an Arduino attached to the IxE via a USB cable change the background color of our webpage. Then we can use a button on the webpage to turn an LED on the Arduino on and off.
 
@@ -146,12 +192,12 @@ For this example, we will need this circuit, with the button connected to `pin 5
 
 [[images/helloYouCircuit.png]]
 
-### Uploading the Arduino code
+### 1.  Uploading the Arduino code
 With the circuit built, we will need to program the Arduino. You can do this with your laptop and Arduino IDE if you want. But for now, we would like to show you a tool for compiling and uploading code from the command line called ArduinoMK. This is useful for doing over the air updates to your code and means you don't have to unplug or uninstall your Arduino each time you want to change the firmware. This is really nice when you have it embedded into a project.
 
 For now, we will just upload prebuilt code.
 
-In the `home` directory there is a `sketchbook` directory that is are Arduino sketchbook. Lets change directories and list the contents.
+In the `home` directory there is a `sketchbook` directory that is are Arduino sketchbook. Let's change directories and list the contents.
 
 ```shell
 pi@ixe-05 ~ $ cd sketchbook/
@@ -179,7 +225,7 @@ pi@ixe-05 ~/sketchbook/blink $ ls /dev/ttyACM*
 
 This tells us that we have a port at `/dev/ttyACM0`, which is our Arduino. We will need to remember this later.
 
-For now, lets just check our `mkaefile` to make sure to settings are correct. A handy way to look at a file in there terminal without editing it is by using the `cat` command.
+For now, lets just check our `makefile` to make sure to settings are correct.
 
 ```shell
 pi@ixe-05 ~/sketchbook/blink $ cat makefile
@@ -289,7 +335,7 @@ avrdude done.  Thank you.
 make[1]: Leaving directory '/home/pi/sketchbook/blink'
 ```
 
-If everything work, you should see the above output and your Arduino to should flash while programming and then start to blink the LED once per second.
+If everything works, you should see the above output and your Arduino to should flash while programming and then start to blink the LED once per second.
 
 ### Uploading the helloYou project
 Now that we know the Arduino is working and we can upload code (which also means our USB communication is working!) lets upload the `helloYou` sketch.
@@ -381,13 +427,13 @@ listening on *:8000
 
 If everything is working, you should see a message in the terminal that the webserver is listening on port 8000.
 
-Now, you can go to you web browser and type your hostname:8000 in the address bar.
+Now, you can go to you web browser and type your '[hostname]:8000' in the address bar.
 
-For me it is "ixe-05.local:8000"
+For me, the address is "ixe-05.local:8000"
 
-Now you should see a webpage that looks like this and changes from black to white when you press the button connected through the Arduino. You should also be able to click the LED on and off buttons to turn the LED on and off!
+Now you should see a webpage that looks like this and changes from black to white when you press the button connected through the Arduino. You should also be able to click the LED on and off buttons on the webpage to turn the LED on and off!
 
-At this point you now have hardware controlling the web, and the web controlling hardware!
+At this point, you have hardware controlling the webpage, and the webpage controlling hardware!
 
 [[images/helloYouScreens.gif]]
 
