@@ -1,6 +1,6 @@
 # Hello You Walkthrough
 
-Welcome to the "Hello, You!" Interaction Engine Project Walkthrough. In this walkthrough you will learn how to prototype a simple connected device. Specifically we will have physical button control a webpage and a digital web button control an LED light.
+Welcome to the "Hello, You!" Interaction Engine Project Walkthrough. In this walkthrough you will learn how to prototype a simple connected device. Specifically, we will have physical button control a webpage and a digital web button control an LED light.
 
 [[images/IxE_Explanation.gif]]
 
@@ -65,9 +65,9 @@ pi@ixe-05 ~ $
 
 ## Moving around the filesystem
 
-Before we get started looking at and running code, we will go over a couple of basic commands to help you move around the Linux filesystem. Right now, you are in your `home` directory. Directories are basically the UNIX name for a Folder. We will take a look at the file structure for our example "Hello You" project.
+Let's go over a couple of basic commands to help you move around the Linux filesystem. Right now, you are in your `home` directory. Directories are basically the UNIX name for a Folder. We will take a look at the file structure for our example "Hello You" project.
 
-### ls - list directory
+###1.  list directory
 To see what is in the directory you can type `ls`
 
 ```shell
@@ -80,17 +80,23 @@ Downloads  Music                processingJSTest  Templates
 
 All of the listings in the `home` directory are other directories. Lets take a look inside one.
 
-## cd - change directory
-To change what directory you are in, type `cd directory-name`
+```shell
+pi@ixe-05 ~/helloYou $ ls helloYou
+helloYouSketch  node_modules  package.json  public  README.md  server.js
+```
+This shows us what is in the helloYou directory, but our working directory is still the 'home' directory.
+
+### 2. Change directory
+To change the working directory, type `cd directory-name`
 
 ```shell
 pi@ixe-05 ~ $ cd helloYou/
 pi@ixe-05 ~/helloYou $
 ```
 
-Notice that the heading of the line tells you what directory you are in with the `~/helloYou`.
+The heading of the line (`~/helloYou`) tells us what directory we are in.
 
-We can look and see what is in the `helloYou` directory using `ls` again.
+We can see what is in the `helloYou` directory using `ls` again.
 
 ```shell
 pi@ixe-05 ~/helloYou $ ls
@@ -117,7 +123,7 @@ pi@ixe-05 ~/helloYou $
 pi@ixe-05 ~/helloYou $ ls
 helloYouSketch  node_modules  package.json  public  README.md  server.js
 ```
-
+### 3. Change to home directory
 To get back to the home directory, you can just type `cd` without a `path` (the location of the directory you would like to change to) or `..`
 
 ```shell
@@ -132,7 +138,7 @@ Downloads  Music                Pictures      sketchbook
 ```
 
 ## Running the "Hello You" example
-Before we dive into the code and what it does, lets get the "Hello You" example running so you can see how the webpage served from the IxE interacts with hardware connected to the IxE and visa versa.
+Before we dive into the code and what it does, let's get the "Hello You" example running so you can see how the webpage served from the IxE interacts with hardware connected to the IxE and visa versa.
 
 In this example, we will have a button connected to an Arduino attached to the IxE via a USB cable change the background color of our webpage. Then we can use a button on the webpage to turn an LED on the Arduino on and off.
 
