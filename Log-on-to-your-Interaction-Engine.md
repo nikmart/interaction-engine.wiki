@@ -1,4 +1,4 @@
-With the IxE started up and [connected to the WiFi](Getting-an-IxE-based-Pi-on-your-Wi-Fi), we will ssh into the system so that we can control the computer via your local terminal.
+With the [IxE started up](Start-your-IxE) and [connected to the WiFi](Getting-an-IxE-based-Pi-on-your-Wi-Fi), we will ssh into the system so that we can control the computer via your local terminal.
 
 ### 1. Verify IxE is online
 First, `ping` the system to make sure it is online. (If not, [troubleshoot](Getting-an-IxE-based-Pi-on-your-Wi-Fi#troubleshooting) to get it online). Remember your IxE will be named something like `ixe##` where the number corresponds to the number on the SD card (ex: ixe01, ixe04, ixe11). You can use `control + C` to exit the ping (this looks like `^C` in the terminal).
