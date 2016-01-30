@@ -17,6 +17,8 @@ You might be asked whether the SSH key is correct. Say yes.
 
 The password is `raspberry`
 
+** Note that you will see nothing when you type the password - not even asterisks!! **
+
 You should see something like this:
 ```
         The programs included with the Debian GNU/Linux system are free software;
