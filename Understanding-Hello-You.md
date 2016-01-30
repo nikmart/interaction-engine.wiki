@@ -14,6 +14,7 @@ The server.js code is written in javascript. It is run on the IxE using [node.js
 Index.html is written in html, but with javascript embedded. The client.js code acts as a library for the functions called in index.html, and is written in javascript. These files are served from the IxE when node.js is running server.js. Both run on the web browser.
 
 # Annotated code tours
+These links show in more depth what is going on in each component of the IxE.
 * [helloYouSketch.ino](helloYouSketch.ino,-annotated)
 * [server.js](server.js,-annotated)
 * [client.js](client.js,-annotated)
