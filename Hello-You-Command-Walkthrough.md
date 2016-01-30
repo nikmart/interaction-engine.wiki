@@ -14,7 +14,7 @@ _(Note: This Walkthrough assumes that you have a laptop and an Interaction Engin
 ## Log on to your Interaction Engine
 With the IxE connected to the WiFi, we will ssh into the system so that we can control the computer via your local terminal.
 
-###1. Verify IxE is online
+###[x]Verify IxE is online
 First, `ping` the system to make sure it is online. (If not, [troubleshoot](Getting-an-IxE-based-Pi-on-your-Wi-Fi#troubleshooting) to get it online). Remember your IxE will be named something like `ixe##` where the number corresponds to the number on the SD card (ex: ixe01, ixe04, ixe11). You can use `control + C` to exit the ping (this looks like `^C` in the terminal).
 
 ```shell
@@ -31,7 +31,8 @@ PING ixe-05.local (192.168.2.2): 56 data bytes
 round-trip min/avg/max/stddev = 0.467/0.576/0.720/0.103 ms
 ```
 
-Now, we will ssh into the IxE. Password: `raspberry`
+###[x] Ssh into the IxE.
+Password: `raspberry`
 
 ```shell
 nik@Nikolass-MacBook-Pro:~$ ssh pi@ixe-05.local
