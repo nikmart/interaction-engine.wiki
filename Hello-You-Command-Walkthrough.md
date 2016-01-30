@@ -4,9 +4,9 @@ Welcome to the "Hello, You!" Interaction Engine Project Walkthrough. In this wal
 
 [[images/IxE_Explanation.gif]]
 
-The animation above shows all of the messages that get sent and the actions that happen to get your the physical and digital talking to each other.
+1. 1. 1. The animation above shows all of the messages that get sent and the actions that happen to get your the physical and digital talking to each other.
 
-This walkthrough will give you a set of the terminal commands to get you through the "Hello You" example.
+1. 1. 1. This walkthrough will give you a set of the terminal commands to get you through the "Hello You" example.
 
 _(Note: This Walkthrough assumes that you have a laptop and an Interaction Engine, and that they [are already on the same wifi network.](Getting-an-IxE-based-Pi-on-your-Wi-Fi)
 )_
