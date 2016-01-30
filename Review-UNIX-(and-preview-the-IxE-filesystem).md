@@ -20,7 +20,7 @@ helloYouSketch  node_modules  package.json  public  README.md  server.js
 This shows us what is in the helloYou directory, but our working directory is still the 'home' directory.
 
 ### 2. Change directory
-To change the working directory, type `cd directory-name`
+To change the working directory, type `cd [directory-name]`
 
 ```shell
 pi@ixe-05 ~ $ cd helloYou/
