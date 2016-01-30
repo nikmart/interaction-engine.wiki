@@ -6,6 +6,8 @@ What are the big goals of this workshop? [https://github.com/nikmart/interaction
 
 The animation above shows all of the messages that get sent and the actions that happen to get your the physical and digital talking to each other.
 
+Before we go further we want to test that everyone's Raspberry Pi can get on the workshop network, and that everyone can [connect to their Raspberry Pi from their laptops] (Connecting-to-your-Raspberry-Pi-from-your-laptop-on-the-Workshop-Network).
+
 This walkthrough will give you a set of the terminal commands to get you through the "Hello You" example.
 
 _(Note: This Walkthrough assumes that you have a laptop and an Interaction Engine, and that they [are already on the same wifi network.](Getting-an-IxE-based-Pi-on-your-Wi-Fi)
