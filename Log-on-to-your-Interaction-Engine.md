@@ -18,7 +18,7 @@ round-trip min/avg/max/stddev = 0.467/0.576/0.720/0.103 ms
 ```
 
 ### 2.  Ssh into the IxE.
-Password: `raspberry`
+**Password: `raspberry`**
 
 ```shell
 nik@Nikolass-MacBook-Pro:~$ ssh pi@ixe-05.local
