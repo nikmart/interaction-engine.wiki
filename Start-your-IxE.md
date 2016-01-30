@@ -10,6 +10,8 @@ Don't plug anything in yet!
 
 3. Make sure your IxE has a brain
 
+**DO NOT PULL YOUR MICROSD CARD OUT**
+
    [point out where the microSD card is and THAT YOU HAVE TO push it in to pop it in and out.]
    [make sure that the microSD card has the IxE image on it! Otherwise it isn't an IxE and most of the subsequent examples here won't work.]
 
@@ -17,8 +19,10 @@ Don't plug anything in yet!
 
 4. Plug in the microUSB cable to your laptop or power adapter.
 
-   This is how the Raspberry Pi is powered! Amazing, huh? LED lights on the surface of the RPi should start blinking.
+   This is how the Raspberry Pi is powered! Amazing, huh? LED lights on the surface of the RPi should start blinking red power light and occasional flashing green activity light. The WiFi dongle will flash a blue light.
 
 5. Make sure you're connected on WiFi.
 
    I have found it necessary to unplug and reinsert the WiFi adapter to make it come up properly the first time it's on any new network. 
+
+6. This is a full computer. Do not pull the power plug without [shutting the computer down first](Shutting-down-your-IxE). 
