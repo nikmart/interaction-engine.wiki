@@ -6,7 +6,7 @@ We can look at a visual explanation of how the system is working in the diagram 
 ### helloYouSketch.ino (The Arduino code)
 The Arduino code written in C++. It may be written or edited on the IxE itself, but it is compiled, uploaded and run on the Arduino board. 
 
-### server.js (The IxE code)
+### server.js (The RPi code)
 The server.js code is written in javascript. It is run on the IxE using [node.js](https://en.wikipedia.org/wiki/Node.js).
 
 
@@ -16,4 +16,4 @@ Index.html is written in html, but with javascript embedded. The client.js code 
 # Annotated code tours
 * [helloYouSketch.ino](helloYouSketch.ino,-annotated)
 * [server.js](server.js,-annotated)
-* client.js
+* [client.js](client.js,-annotated)
