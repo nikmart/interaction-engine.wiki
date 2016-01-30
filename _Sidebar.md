@@ -6,6 +6,8 @@ IxE Workshop
 
 3. [Unix and IxE files](Review-UNIX-(and-preview-the-IxE-filesystem))
 
-3. [Run the Hello You example](Run-the-%22Hello-You%22-example)
+4. [Run the Hello You example](Run-the-%22Hello-You%22-example)
 
-4. [Understanding Hello You](Understanding-Hello-You)
+5. [Understanding Hello You](Understanding-Hello-You)
+
+6. [Shutting Down](Shutting-down-your-IxE)
