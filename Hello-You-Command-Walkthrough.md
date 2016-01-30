@@ -67,7 +67,7 @@ pi@ixe-05 ~ $
 
 Let's go over a couple of basic commands to help you move around the Linux filesystem. Right now, you are in your `home` directory. Directories are basically the UNIX name for a Folder. We will take a look at the file structure for our example "Hello You" project.
 
-### 1. List directory
+1. List directory
 To see what is in the directory you can type `ls`
 
 ```shell
@@ -86,7 +86,7 @@ helloYouSketch  node_modules  package.json  public  README.md  server.js
 ```
 This shows us what is in the helloYou directory, but our working directory is still the 'home' directory.
 
-### 1. Change directory
+1. Change directory
 To change the working directory, type `cd directory-name`
 
 ```shell
@@ -114,7 +114,7 @@ client.js  index.html
 ```
 We can see two files here, `client.js` and `index.html`. `client.js` will control the interactivity and messaging for our webpage. `index.html` is the webpage markup or content of the page.
 
-### 1. Return to higher level directory
+1. Return to higher level directory
 
 To move up 1 level in the directory use `cd ..` where the `..` means up one level. You can list the files to check you are in the correct directory.
 
@@ -127,7 +127,7 @@ helloYouSketch  node_modules  package.json  public  README.md  server.js
 ```
 
 
-### 1. Jump to arbitrary directory
+1 Jump to arbitrary directory
 
 Though we often traverse the directory structure by going into and out of directories one level at a time, we can actually jump to any directory if we know the complete path or the path relative to the 'home' directory.
 
@@ -136,7 +136,7 @@ pi@ixe-05 ~/helloYou $ cd sketchbook/blink
 pi@ixe-05 ~/sketchbook/blink $ ls
 blink.ino  build-micro  makefile
 ```
-### 1. Show absolute path
+1. Show absolute path
 
 If you get lost, you can type 'pwd' to get a listing of your absolute path in the directory structure.
 
@@ -144,7 +144,7 @@ If you get lost, you can type 'pwd' to get a listing of your absolute path in th
 pi@ixe-05 ~/sketchbook/blink $ pwd
 /home/pi/sketchbook/blink
 ```
-### 1. Show what is in a file
+1. Show what is in a file
 
 You can type 'cat [filename]' to look into a text file.
 
@@ -164,7 +164,7 @@ void loop() {
   delay(1000);
 }
 ```
-### 1. Change to home directory
+1. Change to home directory
 To get back to the home directory no matter where you are in the file structure, you can just type `cd` without a `path` (the location of the directory you would like to change to) or `cd ~`
 
 ```shell
@@ -178,13 +178,13 @@ Documents  ixe-project-base     oldconffiles  python_games
 Downloads  Music                Pictures      sketchbook  
 ```
 
-###1. Other Unix commands
+1. Other Unix commands
 [Here](https://ubuntudanmark.dk/filer/fwunixref.pdf) is a Unix cheatsheet that shows other basic commands worth knowing about.
 
 ## Running the "Hello You" example
 Let's run the "Hello You" example to see how the webpage served from the IxE interacts with hardware connected to the IxE and visa versa.
 
-###1. Build Arduino circuit on breadboard.
+### 1. Build Arduino circuit on breadboard.
 
 In this example, we will have a button connected to an Arduino attached to the IxE via a USB cable change the background color of our webpage. Then we can use a button on the webpage to turn an LED on the Arduino on and off.
 
