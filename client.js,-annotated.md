@@ -29,7 +29,7 @@ ledON() and ledOFF() are defined in the client.js file below. They get called wh
 ```javascript
 var socket = io();
 ```
-This library explains sets up the communication with the server on the RPi.
+**_Variable declaration._** This library explains sets up the communication with the server on the RPi.
 
 ```javascript
 // send out LedOn message over socket
