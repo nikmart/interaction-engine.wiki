@@ -1,4 +1,4 @@
-1. Overview 
+### 1. Overview 
    Here's an overview of the file structure within the RPi where we're working.
 
 ```shell
@@ -44,7 +44,7 @@ novice@ixe04 ~ $ tree -L 3
 19 directories, 17 files
 novice@ixe05 ~ $ 
 ```
-2. Home directory
+### 2. Home directory
 
    Let's look at what is in the home directory
 ```shell
@@ -52,7 +52,7 @@ novice@ixe05 ~ $ ls
 helloYou  node_tests  sketchbook
 ```
 
-3. helloYou pokearound
+### 3. helloYou pokearound
 
    Let's look at what is in our main example code directory.
 
@@ -189,7 +189,7 @@ novice@ixe04 ~/sketchbook/helloYouSketch $ ls
 build-micro  helloYouSketch.ino  makefile
 novice@ixe04 ~/sketchbook/helloYouSketch $ 
 ```
-4. Hello World with Node
+### 4. Hello World with Node
 
 Let's try a Hello World with Node.js
 ```shell
