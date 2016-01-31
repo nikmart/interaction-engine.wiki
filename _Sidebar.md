@@ -5,7 +5,7 @@ IxE Workshop
 
 2. [Log on to your IxE](Log-on-to-your-Interaction-Engine)
 
-3. [Unix and IxE overview](Review-UNIX-(and-preview-the-IxE-filesystem))
+3. [IxE overview](Preview-the-IxE-filesystem)
 
 4. [Run the Hello You example](Run-the-%22Hello-You%22-example)
 
