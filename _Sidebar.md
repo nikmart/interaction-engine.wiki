@@ -1,5 +1,6 @@
 IxE Workshop
 
+0. [Unix command review](Unix-introduction-review)
 1. [Hello You Introduction](Hello-You-Introduction)
 
 2. [Log on to your IxE](Log-on-to-your-Interaction-Engine)
