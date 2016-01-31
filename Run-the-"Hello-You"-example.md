@@ -16,8 +16,8 @@ For now, we will just upload prebuilt code.
 In the `home` directory there is a `sketchbook` directory that is are Arduino sketchbook. Let's change directories and list the contents.
 
 ```shell
-pi@ixe-05 ~ $ cd sketchbook/
-pi@ixe-05 ~/sketchbook $ ls
+pi@ixe05 ~ $ cd sketchbook/
+pi@ixe05 ~/sketchbook $ ls
 Arduino.mk  blink  helloYouSketch  libraries  potSense
 ```
 
@@ -26,7 +26,7 @@ Inside are directories for examples. Let's upload `blink` first to show you how 
 Change directories to `blink` and list the contents.
 
 ```shell
-pi@ixe-05 ~/sketchbook/blink $ ls
+pi@ixe05 ~/sketchbook/blink $ ls
 blink.ino  build-micro  makefile
 ```
 
@@ -37,7 +37,7 @@ Inside you will see `blink.ino` and `makefile`. ArduinoMK uses `make` to compile
 To see what port the Arduino is on we can us `ls /dev/tty*` (`*` is a wildcard, giving us al listings with anything after the `*`). In this case, the Arduino Micro we use is usually at `/dev/ttyACM*` where `*` will be a number and most of the time is 0.
 
 ```shell
-pi@ixe-05 ~/sketchbook/blink $ ls /dev/ttyACM*
+pi@ixe05 ~/sketchbook/blink $ ls /dev/ttyACM*
 /dev/ttyACM0
 ```
 
@@ -47,7 +47,7 @@ This tells us that we have a port at `/dev/ttyACM0`, which is our Arduino. We wi
 For now, lets just check our `makefile` to make sure to settings are correct.
 
 ```shell
-pi@ixe-05 ~/sketchbook/blink $ cat makefile
+pi@ixe05 ~/sketchbook/blink $ cat makefile
 BOARD_TAG = micro
 ARDUINO_PORT = /dev/ttyACM0
 ARDUINO_LIBS =
@@ -61,7 +61,7 @@ Here we can see that board type is `micro` and the port is set correctly to `/de
 To compile code, use the command `make`.
 
 ```shell
-pi@ixe-05 ~/sketchbook/blink $ make
+pi@ixe05 ~/sketchbook/blink $ make
 -------------------------
 Arduino.mk Configuration:
 - [AUTODETECTED]       CURRENT_OS = LINUX
@@ -96,7 +96,7 @@ This compiles the code and will give errors if there are some. This is actualy a
 Now, lets upload the code using `make upload`.
 
 ```shell
-pi@ixe-05 ~/sketchbook/blink $ make upload
+pi@ixe05 ~/sketchbook/blink $ make upload
 -------------------------
 Arduino.mk Configuration:
 - [AUTODETECTED]       CURRENT_OS = LINUX
@@ -160,11 +160,11 @@ If everything works, you should see the above output and your Arduino to should 
 Now that we know the Arduino is working and we can upload code (which also means our USB communication is working!) lets upload the `helloYou` sketch.
 
 ```shell
-pi@ixe-05 ~/sketchbook/blink $ cd ..
-pi@ixe-05 ~/sketchbook $ cd helloYouSketch/
-pi@ixe-05 ~/sketchbook/helloYouSketch $ ls
+pi@ixe05 ~/sketchbook/blink $ cd ..
+pi@ixe05 ~/sketchbook $ cd helloYouSketch/
+pi@ixe05 ~/sketchbook/helloYouSketch $ ls
 build-micro  helloYouSketch.ino  makefile
-pi@ixe-05 ~/sketchbook/helloYouSketch $ make upload
+pi@ixe05 ~/sketchbook/helloYouSketch $ make upload
 -------------------------
 Arduino.mk Configuration:
 - [AUTODETECTED]       CURRENT_OS = LINUX
@@ -230,17 +230,17 @@ For this project we are using node.js to create a webserver. Node.js is basicall
 First we will navigate to the `helloYou` directory that hosts our project.
 
 ```shell
-pi@ixe-05 ~/sketchbook/helloYouSketch $ cd
-pi@ixe-05 ~ $ cd helloYou/
-pi@ixe-05 ~/helloYou $ ls
+pi@ixe05 ~/sketchbook/helloYouSketch $ cd
+pi@ixe05 ~ $ cd helloYou/
+pi@ixe05 ~/helloYou $ ls
 helloYouSketch.ino  package.json  public  README.md  server.js
-pi@ixe-05 ~/helloYou $
+pi@ixe05 ~/helloYou $
 ```
 
 Then we will run the webserver using to command `node server.js /dev/ttyACM0`.
 
 ```shell
-pi@ixe-05 ~/helloYou $ node server.js /dev/ttyACM0
+pi@ixe05 ~/helloYou $ node server.js /dev/ttyACM0
 listening on *:8000
 ```
 
@@ -248,7 +248,7 @@ If everything is working, you should see a message in the terminal that the webs
 
 Now, you can go to you web browser and type your '[hostname]:8000' in the address bar.
 
-For me, the address is "ixe-05.local:8000"
+For me, the address is "ixe05.local:8000"
 
 Now you should see a webpage that looks like this and changes from black to white when you press the button connected through the Arduino. You should also be able to click the LED on and off buttons on the webpage to turn the LED on and off!
 
@@ -259,7 +259,7 @@ At this point, you have hardware controlling the webpage, and the webpage contro
 You should also be able to see the messages in the terminal, like this:
 
 ```shell
-pi@ixe-05 ~/helloYou $ node server.js /dev/ttyACM0
+pi@ixe05 ~/helloYou $ node server.js /dev/ttyACM0
 listening on *:8000
 a user connected
 a user connected
@@ -287,6 +287,6 @@ To shut down the server, type `control + C` in the terminal.
 ledOFF
 ledON
 ^C
-pi@ixe-05 ~/helloYou $
+pi@ixe05 ~/helloYou $
 ```
 
