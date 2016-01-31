@@ -4,15 +4,15 @@ With the [IxE started up](Start-your-IxE) and [connected to the Workshop WiFi](G
 First, `ping` the system to make sure it is online. (If not, [troubleshoot](Getting-an-IxE-based-Pi-on-your-Wi-Fi#troubleshooting) to get it online). Remember your IxE will be named something like `ixe##` where the number corresponds to the number on the SD card (ex: ixe01, ixe04, ixe11). You can use `control + C` to exit the ping (this looks like `^C` in the terminal).
 
 ```shell
-nik@DN51sk9s:~$ ping ixe-05.local
-PING ixe-05.local (192.168.2.2): 56 data bytes
+nik@DN51sk9s:~$ ping ixe05.local
+PING ixe05.local (192.168.2.2): 56 data bytes
 64 bytes from 192.168.2.2: icmp_seq=0 ttl=64 time=0.467 ms
 64 bytes from 192.168.2.2: icmp_seq=1 ttl=64 time=0.471 ms
 64 bytes from 192.168.2.2: icmp_seq=2 ttl=64 time=0.550 ms
 64 bytes from 192.168.2.2: icmp_seq=3 ttl=64 time=0.670 ms
 64 bytes from 192.168.2.2: icmp_seq=4 ttl=64 time=0.720 ms
 ^C
---- ixe-05.local ping statistics ---
+--- ixe05.local ping statistics ---
 5 packets transmitted, 5 packets received, 0.0% packet loss
 round-trip min/avg/max/stddev = 0.467/0.576/0.720/0.103 ms
 ```
@@ -40,11 +40,11 @@ prototype interactive and connected hardware.
 
 See the built in examples to start your project today!
 Last login: Thu Jan 21 06:35:13 2016 from fe80::e4d:e9ff:fe98:f384%eth0
-pi@ixe-05 ~ $
+pi@ixe05 ~ $
 ```
 
 Once you are signed in, your terminal will now be the terminal for the IxE. You can tell this by looking at the user and hostname at the beginning of each line, which should now look like:
 
 ```shell
-pi@ixe-05 ~ $
+pi@ixe05 ~ $
 ```
