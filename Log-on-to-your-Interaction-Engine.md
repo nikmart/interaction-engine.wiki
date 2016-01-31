@@ -21,8 +21,8 @@ round-trip min/avg/max/stddev = 0.467/0.576/0.720/0.103 ms
 **Password: `raspberry`**
 
 ```shell
-nik@Nikolass-MacBook-Pro:~$ ssh pi@ixe-05.local
-pi@ixe-05.local's password:
+nik@Nikolass-MacBook-Pro:~$ ssh pi@ixe05.local
+pi@ixe05.local's password:
 
 The programs included with the Debian GNU/Linux system are free software;
 the exact distribution terms for each program are described in the
