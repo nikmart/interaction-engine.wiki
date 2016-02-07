@@ -7,7 +7,7 @@ SSID: ChairBot_5G
 Password: chairbot@CDR
 ```
 
-Connect to your rPi using Putty [http://www.chiark.greenend.org.uk/~sgtatham/putty/download.html] (Windows) or ssh (MacOSX). Use the number that was on the microSD card:
+Connect to your rPi using Putty [http://www.chiark.greenend.org.uk/~sgtatham/putty/download.html] (Windows) or ssh (MacOSX). Use the number that was on the microSD card, e.g.:
 
 ```
 ssh pi@ixe15.local
