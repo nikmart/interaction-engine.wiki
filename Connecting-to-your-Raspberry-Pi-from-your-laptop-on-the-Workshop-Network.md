@@ -8,7 +8,7 @@ Password: chairbot@CDR
 ```
 
 Connect to your rPi using Putty [http://www.chiark.greenend.org.uk/~sgtatham/putty/download.html] 
-if using Windows or ssh (if using MacOSX). Use the number that was on the microSD card, e.g.:
+if using Windows or ssh if using MacOSX. Use the number that was on the microSD card, e.g.:
 
 ```
 ssh pi@ixe15.local
