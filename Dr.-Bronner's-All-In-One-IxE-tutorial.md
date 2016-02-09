@@ -33,7 +33,7 @@ Password: chairbot@CDR
 Connect to your rPi using Putty [http://www.chiark.greenend.org.uk/~sgtatham/putty/download.html] 
 if using Windows or ssh if using MacOSX. Use the number that was on the microSD card, e.g.:
 
-```
+```shell
 ssh novice@ixe15.local
 ```
 
@@ -44,7 +44,7 @@ The password is `ixe`
 ** Note that you will see nothing when you type the password - not even asterisks!! **
 
 You should see something like this:
-```
+```shell
 nik@DN51sl4c:~$ ssh novice@ixe15.local
 novice@ixe15.local's password: 
 
