@@ -30,7 +30,7 @@ SSID: ChairBot_5G
 Password: chairbot@CDR
 ```
 
-Connect to your rPi using Putty [http://www.chiark.greenend.org.uk/~sgtatham/putty/download.html] 
+Connect to your rPi using Putty [http://www.chiark.greenend.org.uk/~sgtatham/putty/download.html]
 if using Windows or ssh if using MacOSX. Use the number that was on the microSD card, e.g.:
 
 ```shell
@@ -46,7 +46,7 @@ The password is `ixe`
 You should see something like this:
 ```shell
 nik@DN51sl4c:~$ ssh novice@ixe15.local
-novice@ixe15.local's password: 
+novice@ixe15.local's password:
 
 The programs included with the Debian GNU/Linux system are free software;
 the exact distribution terms for each program are described in the
@@ -59,12 +59,12 @@ Interaction Engine for RPi v0.0.1
 
 Hello, you!
 
-Welcome to the Interaction Engine, a Linux system to help you 
+Welcome to the Interaction Engine, a Linux system to help you
 prototype interactive and connected hardware.
 
 See the built in examples to start your project today!
 Last login: Sat Feb  6 03:36:17 2016 from niks-mbp-2
-novice@ixe15 ~ $ 
+novice@ixe15 ~ $
 ```
 
 If you have problems with any of these steps raise your hand and we will assist you.
@@ -82,7 +82,7 @@ The Raspberry Pi is a full computer, and it is possible to run it with a graphic
 7. 'sudo' - Act as a Super User
 8. Other Unix commands
 
-   [Here](https://ubuntudanmark.dk/filer/fwunixref.pdf) is a Unix cheatsheet that shows other basic commands worth knowing about. 
+   [Here](https://ubuntudanmark.dk/filer/fwunixref.pdf) is a Unix cheatsheet that shows other basic commands worth knowing about.
 
 
 Let's run the "Hello You" example to see how the webpage served from the IxE interacts with hardware connected to the IxE and visa versa.
@@ -341,7 +341,7 @@ Now you should see a webpage that looks like this and changes from black to whit
 
 At this point, you have hardware controlling the webpage, and the webpage controlling hardware!
 
-[[images/helloYouScreens.gif]]
+![image](images/helloYouScreens.gif)
 
 You should also be able to see the messages in the terminal, like this:
 
@@ -385,7 +385,7 @@ We can look at a visual explanation of how the system is working in the diagram 
 [[images/IxE_Explanation.gif]]
 
 ### helloYouSketch.ino (The Arduino code)
-The Arduino code written in C++. It may be written or edited on the IxE itself, but it is compiled, uploaded and run on the Arduino board. 
+The Arduino code written in C++. It may be written or edited on the IxE itself, but it is compiled, uploaded and run on the Arduino board.
 
 ### server.js (The RPi code)
 The server.js code is written in javascript. It is run on the IxE using [node.js](https://en.wikipedia.org/wiki/Node.js).
@@ -402,7 +402,7 @@ These links show in more depth what is going on in each component of the IxE.
 
 # The IxE filesystem
 
-### 1. Overview 
+### 1. Overview
    Here's an overview of the file structure within the RPi where we're working.
 
 ```shell
@@ -435,7 +435,7 @@ novice@ixe04 ~ $ tree -L 3
         └── readme.txt
 
 13 directories, 12 files
-novice@ixe05 ~ $ 
+novice@ixe05 ~ $
 ```
 ### 2. Home directory
 
@@ -453,7 +453,7 @@ helloYou  node_tests  sketchbook
 novice@ixe04 ~ $ cd helloYou/
 novice@ixe04 ~/helloYou $ ls
 helloYouSketch.ino  node_modules  package.json  public  README.md  server.js
-novice@ixe04 ~/helloYou $ 
+novice@ixe04 ~/helloYou $
 ```
 The heart of the IxE is in server.js, so let's look at that, quickly for now.
 
@@ -517,7 +517,7 @@ serial.on('data', function(data) {
 server.listen(serverPort, function() {
     console.log('listening on *:%s', serverPort);
 });
-novice@ixe04 ~/helloYou $ 
+novice@ixe04 ~/helloYou $
 ```
 Let's peek at the client files.
 ```shell
@@ -569,7 +569,7 @@ socket.on('server-msg', function(msg) {
             break;
     }
 });
-novice@ixe04 ~/helloYou/public $ 
+novice@ixe04 ~/helloYou/public $
 ```
 Let's go back out to the home directory and look at our Arduino sketchbook.
 ```shell
@@ -580,11 +580,11 @@ Arduino.mk  blink  helloYouSketch  libraries  newProject  potSense
 novice@ixe04 ~/sketchbook $ cd helloYouSketch/
 novice@ixe04 ~/sketchbook/helloYouSketch $ ls
 build-micro  helloYouSketch.ino  makefile
-novice@ixe04 ~/sketchbook/helloYouSketch $ 
+novice@ixe04 ~/sketchbook/helloYouSketch $
 ```
 
 # Taking off the training wheels
-Now that you have played around with the novice account, you are ready to start exploring the whole IxE distribution! There is another user `pi` that you can log into that has all the standard directories of the Raspbian distro as well as other examples that we have prepared. 
+Now that you have played around with the novice account, you are ready to start exploring the whole IxE distribution! There is another user `pi` that you can log into that has all the standard directories of the Raspbian distro as well as other examples that we have prepared.
 
 To sign out of novice you can `exit` the `ssh` session:
 
@@ -592,14 +592,14 @@ To sign out of novice you can `exit` the `ssh` session:
 novice@ixe05 ~ $ exit
 logout
 Connection to ixe05.local closed.
-nik@DN51sl4c:~$ 
+nik@DN51sl4c:~$
 ```
 
 Now log back in using the `pi` user with the password: `raspberry`.
 
 ```shell
 nik@DN51sl4c:~$ ssh pi@ixe05.local
-pi@ixe05.local's password: 
+pi@ixe05.local's password:
 
 The programs included with the Debian GNU/Linux system are free software;
 the exact distribution terms for each program are described in the
@@ -612,12 +612,12 @@ Interaction Engine for RPi v0.0.1
 
 Hello, you!
 
-Welcome to the Interaction Engine, a Linux system to help you 
+Welcome to the Interaction Engine, a Linux system to help you
 prototype interactive and connected hardware.
 
 See the built in examples to start your project today!
 Last login: Sat Feb  6 03:42:47 2016
-pi@ixe05 ~ $ 
+pi@ixe05 ~ $
 ```
 
 We can see that this user has many more directories available:
@@ -642,7 +642,7 @@ There is also a small program that can create new project built off the `helloYo
 Run the `ixe_project_creator` using the `./` (Note: You need to give your new project a name!):
 
 ```shell
-pi@ixe05 ~ $ ./ixe_project_creator 
+pi@ixe05 ~ $ ./ixe_project_creator
 Usage: ./ixe-project-creator NewProjectName
 pi@ixe05 ~ $ ./ixe_project_creator newProject
 
