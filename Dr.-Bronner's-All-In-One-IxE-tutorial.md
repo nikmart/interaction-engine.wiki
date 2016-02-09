@@ -34,23 +34,37 @@ Connect to your rPi using Putty [http://www.chiark.greenend.org.uk/~sgtatham/put
 if using Windows or ssh if using MacOSX. Use the number that was on the microSD card, e.g.:
 
 ```
-ssh pi@ixe15.local
+ssh novice@ixe15.local
 ```
 
 You might be asked whether the SSH key is correct. Say yes.
 
-The password is `raspberry`
+The password is `ice`
 
 ** Note that you will see nothing when you type the password - not even asterisks!! **
 
 You should see something like this:
 ```
-        The programs included with the Debian GNU/Linux system are free software;
-        the exact distribution terms for each program are described in the
-        individual files in /usr/share/doc/*/copyright.Debian GNU/Linux comes with ABSOLUTELY NO WARRANTY, to the extent
-        permitted by applicable law.
-        Last login: Sat Jan 23 23:31:44 2016
-        pi@ixe15 ~ $
+nik@DN51sl4c:~$ ssh novice@ixe15.local
+novice@ixe15.local's password: 
+
+The programs included with the Debian GNU/Linux system are free software;
+the exact distribution terms for each program are described in the
+individual files in /usr/share/doc/*/copyright.
+
+Debian GNU/Linux comes with ABSOLUTELY NO WARRANTY, to the extent
+permitted by applicable law.
+
+Interaction Engine for RPi v0.0.1
+
+Hello, you!
+
+Welcome to the Interaction Engine, a Linux system to help you 
+prototype interactive and connected hardware.
+
+See the built in examples to start your project today!
+Last login: Sat Feb  6 03:36:17 2016 from niks-mbp-2
+novice@ixe15 ~ $ 
 ```
 
 If you have problems with any of these steps raise your hand and we will assist you.
@@ -89,8 +103,8 @@ For now, we will just upload prebuilt code.
 In the `home` directory there is a `sketchbook` directory that is are Arduino sketchbook. Let's change directories and list the contents.
 
 ```shell
-pi@ixe05 ~ $ cd sketchbook/
-pi@ixe05 ~/sketchbook $ ls
+novice@ixe05 ~ $ cd sketchbook/
+novice@ixe05 ~/sketchbook $ ls
 Arduino.mk  blink  helloYouSketch  libraries  potSense
 ```
 
@@ -99,7 +113,7 @@ Inside are directories for examples. Let's upload `blink` first to show you how 
 Change directories to `blink` and list the contents.
 
 ```shell
-pi@ixe05 ~/sketchbook/blink $ ls
+novice@ixe05 ~/sketchbook/blink $ ls
 blink.ino  build-micro  makefile
 ```
 
@@ -110,7 +124,7 @@ Inside you will see `blink.ino` and `makefile`. ArduinoMK uses `make` to compile
 To see what port the Arduino is on we can us `ls /dev/tty*` (`*` is a wildcard, giving us al listings with anything after the `*`). In this case, the Arduino Micro we use is usually at `/dev/ttyACM*` where `*` will be a number and most of the time is 0.
 
 ```shell
-pi@ixe05 ~/sketchbook/blink $ ls /dev/ttyACM*
+novice@ixe05 ~/sketchbook/blink $ ls /dev/ttyACM*
 /dev/ttyACM0
 ```
 
@@ -120,7 +134,7 @@ This tells us that we have a port at `/dev/ttyACM0`, which is our Arduino. We wi
 For now, lets just check our `makefile` to make sure to settings are correct.
 
 ```shell
-pi@ixe05 ~/sketchbook/blink $ cat makefile
+novice@ixe05 ~/sketchbook/blink $ cat makefile
 BOARD_TAG = micro
 ARDUINO_PORT = /dev/ttyACM0
 ARDUINO_LIBS =
@@ -134,7 +148,7 @@ Here we can see that board type is `micro` and the port is set correctly to `/de
 To compile code, use the command `make`.
 
 ```shell
-pi@ixe05 ~/sketchbook/blink $ make
+novice@ixe05 ~/sketchbook/blink $ make
 -------------------------
 Arduino.mk Configuration:
 - [AUTODETECTED]       CURRENT_OS = LINUX
@@ -169,7 +183,7 @@ This compiles the code and will give errors if there are some. This is actualy a
 Now, lets upload the code using `make upload`.
 
 ```shell
-pi@ixe05 ~/sketchbook/blink $ make upload
+novice@ixe05 ~/sketchbook/blink $ make upload
 -------------------------
 Arduino.mk Configuration:
 - [AUTODETECTED]       CURRENT_OS = LINUX
@@ -233,11 +247,11 @@ If everything works, you should see the above output and your Arduino to should 
 Now that we know the Arduino is working and we can upload code (which also means our USB communication is working!) lets upload the `helloYou` sketch.
 
 ```shell
-pi@ixe05 ~/sketchbook/blink $ cd ..
-pi@ixe05 ~/sketchbook $ cd helloYouSketch/
-pi@ixe05 ~/sketchbook/helloYouSketch $ ls
+novice@ixe05 ~/sketchbook/blink $ cd ..
+novice@ixe05 ~/sketchbook $ cd helloYouSketch/
+novice@ixe05 ~/sketchbook/helloYouSketch $ ls
 build-micro  helloYouSketch.ino  makefile
-pi@ixe05 ~/sketchbook/helloYouSketch $ make upload
+novice@ixe05 ~/sketchbook/helloYouSketch $ make upload
 -------------------------
 Arduino.mk Configuration:
 - [AUTODETECTED]       CURRENT_OS = LINUX
@@ -303,17 +317,17 @@ For this project we are using node.js to create a webserver. Node.js is basicall
 First we will navigate to the `helloYou` directory that hosts our project.
 
 ```shell
-pi@ixe05 ~/sketchbook/helloYouSketch $ cd
-pi@ixe05 ~ $ cd helloYou/
-pi@ixe05 ~/helloYou $ ls
+novice@ixe05 ~/sketchbook/helloYouSketch $ cd
+novice@ixe05 ~ $ cd helloYou/
+novice@ixe05 ~/helloYou $ ls
 helloYouSketch.ino  package.json  public  README.md  server.js
-pi@ixe05 ~/helloYou $
+novice@ixe05 ~/helloYou $
 ```
 
 Then we will run the webserver using to command `node server.js /dev/ttyACM0`.
 
 ```shell
-pi@ixe05 ~/helloYou $ node server.js /dev/ttyACM0
+novice@ixe05 ~/helloYou $ node server.js /dev/ttyACM0
 listening on *:8000
 ```
 
@@ -332,7 +346,7 @@ At this point, you have hardware controlling the webpage, and the webpage contro
 You should also be able to see the messages in the terminal, like this:
 
 ```shell
-pi@ixe05 ~/helloYou $ node server.js /dev/ttyACM0
+novice@ixe05 ~/helloYou $ node server.js /dev/ttyACM0
 listening on *:8000
 a user connected
 a user connected
@@ -360,7 +374,7 @@ To shut down the server, type `control + C` in the terminal.
 ledOFF
 ledON
 ^C
-pi@ixe05 ~/helloYou $
+novice@ixe05 ~/helloYou $
 ```
 
 # Understanding Hello You
@@ -395,43 +409,32 @@ These links show in more depth what is going on in each component of the IxE.
 novice@ixe04 ~ $ tree -L 3
 .
 ├── helloYou
-│   ├── helloYouSketch.ino
-│   ├── node_modules
-│   │   ├── express
-│   │   ├── media
-│   │   ├── node-pre-gyp
-│   │   ├── serialport
-│   │   └── socket.io
-│   ├── package.json
-│   ├── public
-│   │   ├── client.js
-│   │   └── index.html
-│   ├── README.md
-│   └── server.js
-├── node_tests
-│   └── test.js
+│   ├── helloYouSketch.ino
+│   ├── node_modules
+│   │   ├── express
+│   │   ├── node-pre-gyp
+│   │   ├── serialport
+│   │   └── socket.io
+│   ├── package.json
+│   ├── public
+│   │   ├── client.js
+│   │   └── index.html
+│   ├── README.md
+│   └── server.js
 └── sketchbook
     ├── Arduino.mk -> /usr/share/arduino/Arduino.mk
     ├── blink
-    │   ├── blink.ino
-    │   ├── build-micro
-    │   └── makefile
+    │   ├── blink.ino
+    │   ├── build-micro
+    │   └── makefile
     ├── helloYouSketch
-    │   ├── build-micro
-    │   ├── helloYouSketch.ino
-    │   └── makefile
-    ├── libraries
-    │   └── readme.txt
-    ├── newProject
-    │   ├── build-micro
-    │   ├── makefile
-    │   └── newSketch.ino
-    └── potSense
-        ├── build-micro
-        ├── makefile
-        └── potSense.ino
+    │   ├── build-micro
+    │   ├── helloYouSketch.ino
+    │   └── makefile
+    └── libraries
+        └── readme.txt
 
-19 directories, 17 files
+13 directories, 12 files
 novice@ixe05 ~ $ 
 ```
 ### 2. Home directory
