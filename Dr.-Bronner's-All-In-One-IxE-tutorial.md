@@ -1,6 +1,3 @@
-
-"IxE Overview" should be part of  "Understanding Hello You"
-
 # Welcome to the Interaction Engine tutorial!
 
 This tutorial will show you how to setup and build your own interaction engine using the Raspberry Pi, Arduino, and node.js. Specifically, you will learn:
@@ -368,7 +365,7 @@ pi@ixe05 ~/helloYou $
 
 # Understanding Hello You
 
-# System Overview
+## System Overview
 We can look at a visual explanation of how the system is working in the diagram below.
 
 [[images/IxE_Explanation.gif]]
@@ -388,3 +385,224 @@ These links show in more depth what is going on in each component of the IxE.
 * [helloYouSketch.ino](helloYouSketch.ino,-annotated)
 * [server.js](server.js,-annotated)
 * [client.js](client.js,-annotated)
+
+# The IxE filesystem
+
+### 1. Overview 
+   Here's an overview of the file structure within the RPi where we're working.
+
+```shell
+novice@ixe04 ~ $ tree -L 3
+.
+├── helloYou
+│   ├── helloYouSketch.ino
+│   ├── node_modules
+│   │   ├── express
+│   │   ├── media
+│   │   ├── node-pre-gyp
+│   │   ├── serialport
+│   │   └── socket.io
+│   ├── package.json
+│   ├── public
+│   │   ├── client.js
+│   │   └── index.html
+│   ├── README.md
+│   └── server.js
+├── node_tests
+│   └── test.js
+└── sketchbook
+    ├── Arduino.mk -> /usr/share/arduino/Arduino.mk
+    ├── blink
+    │   ├── blink.ino
+    │   ├── build-micro
+    │   └── makefile
+    ├── helloYouSketch
+    │   ├── build-micro
+    │   ├── helloYouSketch.ino
+    │   └── makefile
+    ├── libraries
+    │   └── readme.txt
+    ├── newProject
+    │   ├── build-micro
+    │   ├── makefile
+    │   └── newSketch.ino
+    └── potSense
+        ├── build-micro
+        ├── makefile
+        └── potSense.ino
+
+19 directories, 17 files
+novice@ixe05 ~ $ 
+```
+### 2. Home directory
+
+   Let's look at what is in the home directory
+```shell
+novice@ixe05 ~ $ ls
+helloYou  node_tests  sketchbook
+```
+
+### 3. helloYou pokearound
+
+   Let's look at what is in our main example code directory.
+
+```shell
+novice@ixe04 ~ $ cd helloYou/
+novice@ixe04 ~/helloYou $ ls
+helloYouSketch.ino  node_modules  package.json  public  README.md  server.js
+novice@ixe04 ~/helloYou $ 
+```
+The heart of the IxE is in server.js, so let's look at that, quickly for now.
+
+```shell
+novice@ixe04 ~/helloYou $ cat server.js
+var express = require('express'); // web server application
+var http = require('http');				// http basics
+var app = express();							// instantiate express server
+var server = http.Server(app);		// connects http library to server
+var io = require('socket.io')(server);	// connect websocket library to server
+var serialport = require('serialport');	// serial library
+var serverPort = 8000;
+
+// use express to create the simple webapp
+app.use(express.static('public'));		// find pages in public directory
+
+// check to make sure that the user calls the serial port for the arduino when
+// running the server
+if(!process.argv[2]) {
+    console.error('Usage: node '+process.argv[1]+' SERIAL_PORT');
+    process.exit(1);
+}
+
+// start the serial port connection and read on newlines
+var serial = new serialport.SerialPort(process.argv[2], {
+    parser: serialport.parsers.readline('\r\n')
+});
+
+// this is the websocket event handler and say if someone connects
+// as long as someone is connected, listen for messages
+io.on('connect', function(socket) {
+    console.log('a user connected');
+
+    // if you get the 'ledON' msg, send an 'H' to the arduino
+    socket.on('ledON', function() {
+        console.log('ledON');
+        serial.write('H');
+    });
+
+    // if you get the 'ledOFF' msg, send an 'L' to the arduino
+    socket.on('ledOFF', function() {
+        console.log('ledOFF');
+        serial.write('L');
+    });
+
+    // if you get the 'disconnect' message, say the user disconnected
+    socket.on('disconnect', function() {
+        console.log('user disconnected');
+    });
+});
+
+// this is the serial port event handler.
+// read the serial data coming from arduino - you must use 'data' as the first argument
+// and send it off to the client using a socket message
+serial.on('data', function(data) {
+    console.log('data:', data);
+    io.emit('server-msg', data);
+});
+
+// start the server and say what port it is on
+server.listen(serverPort, function() {
+    console.log('listening on *:%s', serverPort);
+});
+novice@ixe04 ~/helloYou $ 
+```
+Let's peek at the client files.
+```shell
+novice@ixe04 ~/helloYou $ cd public
+novice@ixe04 ~/helloYou/public $ ls
+client.js  index.html
+novice@ixe04 ~/helloYou/public $ cat index.html
+<!doctype html>
+<html>
+    <head>
+        <meta charset="utf8"/>
+        <title>Interaction Engine - Hello You!</title>
+        <script src="/socket.io/socket.io.js"></script>
+    </head>
+    <body>
+        <body bgcolor="#000">
+        <button onclick="ledON()">LED ON</button>
+        <script src="client.js"></script>
+
+        <button onclick="ledOFF()">LED OFF</button>
+        <script src="client.js"></script>
+    </body>
+</html>
+novice@ixe04 ~/helloYou/public $ cat client.js
+var socket = io();
+
+// send out LedOn message over socket
+function ledON() {
+    socket.emit('ledON');
+}
+
+// send out ledOFF message over socket
+function ledOFF() {
+    socket.emit('ledOFF');
+}
+
+// read the data from the message that the server sent and change the
+// background of the webpage based on the data in the message
+socket.on('server-msg', function(msg) {
+    console.log('msg:', msg);
+    switch(msg) {
+        case 'light':
+            document.body.style.backgroundColor = 'white';
+            console.log('white')
+            break;
+        case 'dark':
+            document.body.style.backgroundColor = 'black';
+            console.log('black');
+            break;
+    }
+});
+novice@ixe04 ~/helloYou/public $ 
+```
+Let's go back out to the home directory and look at our Arduino sketchbook.
+```shell
+novice@ixe04 ~/helloYou/public $ cd
+novice@ixe04 ~ $ cd sketchbook
+novice@ixe04 ~/sketchbook $ ls
+Arduino.mk  blink  helloYouSketch  libraries  newProject  potSense
+novice@ixe04 ~/sketchbook $ cd helloYouSketch/
+novice@ixe04 ~/sketchbook/helloYouSketch $ ls
+build-micro  helloYouSketch.ino  makefile
+novice@ixe04 ~/sketchbook/helloYouSketch $ 
+```
+### 4. Hello World with Node
+
+Let's try a Hello World with Node.js
+```shell
+novice@ixe04 ~/sketchbook/helloYouSketch $ cd 
+novice@ixe04 ~ $ ls
+helloYou  node_tests  sketchbook
+novice@ixe04 ~ $ cd node_tests
+novice@ixe04 ~/node_tests $ ls
+test.js
+novice@ixe04 ~/node_tests $ node test.js 
+Hello World
+novice@ixe04 ~/node_tests $ cd 
+novice@ixe04 ~ $ node test.js 
+module.js:338
+    throw err;
+          ^
+Error: Cannot find module '/home/novice/test.js'
+    at Function.Module._resolveFilename (module.js:336:15)
+    at Function.Module._load (module.js:278:25)
+    at Function.Module.runMain (module.js:501:10)
+    at startup (node.js:129:16)
+    at node.js:814:3
+novice@ixe04 ~ $ node node_tests/test.js 
+Hello World
+novice@ixe04 ~ $ 
+```
