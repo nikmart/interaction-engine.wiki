@@ -1,5 +1,4 @@
-Better to have everything in one page, at least through "Run the Hello, You example"
-"Hello You Introduction" and "Log on to your IxE" contains much duplicated information. This will be resolved if you combine everything into one page as I suggested above, but if not, I suggest we de-duplicate.
+
 "IxE Overview" should be part of  "Understanding Hello You"
 
 # Welcome to the Interaction Engine tutorial!
@@ -10,14 +9,14 @@ This tutorial will show you how to setup and build your own interaction engine u
 * How to write programs on a Raspberry Pi giving you a way to access these "things" over a network (the "internet" in IoT)
 * How to connect these devices to a local network and a way to access them from the devices you're familiar with (laptop, phone, etc.)
 
-Before we go further we want to bring up everyone's Raspberry Pi and test that everyone's Raspberry Pi can get on the workshop network, and that everyone can connect to their Raspberry Pi from their laptops.
+Before we go further we want to bring up everyone's Raspberry Pi, test that everyone's Raspberry Pi can get on the workshop network, and test that everyone can connect to their Raspberry Pi from their laptops.
 
 # Bringing up your Raspberry Pi based interaction engine
 
-1. Do not pull microSD card out!
-1. Press card to release
+1. **Do not pull on the microSD card!**
+1. Press the card in to release
 1. Make note of the number on the card. This is your rPi's ID
-1. Press microSD card in to insert. Make sure it's clicked in.
+1. Press the microSD card in to insert. Make sure it's clicked in.
 1. Make sure WiFi dongle is plugged in
 1. Apply power
 1. Look for red power light and occasional flashing of green activity light on rPi, and blue flashing light on WiFi dongle
@@ -60,6 +59,20 @@ You should see something like this:
 If you have problems with any of these steps raise your hand and we will assist you.
 
 # Run the "Hello You" example
+
+The Raspberry Pi is a full computer, and it is possible to run it with a graphical IDE. However, in the way that we will be using it, we will primarily be communicating with it via the command line interface. Underneath it's GUI, your computer also uses a command line interface. Let's start by reviewing a few basic UNIX commands that we will be using throughout this tutorial on our own familiar laptops.
+
+1. Open a [terminal](Terminal). (If you have a Windows look at a neighbor. In a few minutes you'll have a chance to do this on your Raspberry Pi.)
+2. Examine the command prompt
+3. 'ls' - List the contents of your current directory
+4. 'cd' - Change directories
+5. 'cat' - Print a file
+6. 'pwd' - Print Working Directory
+7. 'sudo' - Act as a Super User
+8. Other Unix commands
+
+   [Here](https://ubuntudanmark.dk/filer/fwunixref.pdf) is a Unix cheatsheet that shows other basic commands worth knowing about. 
+
 
 Let's run the "Hello You" example to see how the webpage served from the IxE interacts with hardware connected to the IxE and visa versa.
 
@@ -353,5 +366,25 @@ ledON
 pi@ixe05 ~/helloYou $
 ```
 
+# Understanding Hello You
+
+# System Overview
+We can look at a visual explanation of how the system is working in the diagram below.
+
+[[images/IxE_Explanation.gif]]
+
+### helloYouSketch.ino (The Arduino code)
+The Arduino code written in C++. It may be written or edited on the IxE itself, but it is compiled, uploaded and run on the Arduino board. 
+
+### server.js (The RPi code)
+The server.js code is written in javascript. It is run on the IxE using [node.js](https://en.wikipedia.org/wiki/Node.js).
 
 
+### index.html and client.js (The browser code)
+Index.html is written in html, but with javascript embedded. The client.js code acts as a library for the functions called in index.html, and is written in javascript. These files are served from the IxE when node.js is running server.js. Both run on the web browser.
+
+# Annotated code tours
+These links show in more depth what is going on in each component of the IxE.
+* [helloYouSketch.ino](helloYouSketch.ino,-annotated)
+* [server.js](server.js,-annotated)
+* [client.js](client.js,-annotated)
