@@ -6,7 +6,7 @@ This site will be used for documentation of how to setup and build your own inte
 
 ## You can download the IxE Raspbian Distribution here:
 
-Updated 22 Jan 16: [http://interactionengine.stanford.edu/ixe-raspbian/IxE_03Feb16.img]
+Updated 03 Feb 2016: [http://interactionengine.stanford.edu/ixe-raspbian/IxE_03Feb16.img]
 
 MD5: 1dcdca1d634e7796f0c9853a16d5de57
 
