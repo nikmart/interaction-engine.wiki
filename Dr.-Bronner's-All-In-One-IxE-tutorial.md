@@ -39,7 +39,7 @@ ssh novice@ixe15.local
 
 You might be asked whether the SSH key is correct. Say yes.
 
-The password is `ice`
+The password is `ixe`
 
 ** Note that you will see nothing when you type the password - not even asterisks!! **
 
@@ -582,30 +582,78 @@ novice@ixe04 ~/sketchbook/helloYouSketch $ ls
 build-micro  helloYouSketch.ino  makefile
 novice@ixe04 ~/sketchbook/helloYouSketch $ 
 ```
-### 4. Hello World with Node
 
-Let's try a Hello World with Node.js
+# Taking off the training wheels
+Now that you have played around with the novice account, you are ready to start exploring the whole IxE distribution! There is another user `pi` that you can log into that has all the standard directories of the Raspbian distro as well as other examples that we have prepared. 
+
+To sign out of novice you can `exit` the `ssh` session:
+
 ```shell
-novice@ixe04 ~/sketchbook/helloYouSketch $ cd 
-novice@ixe04 ~ $ ls
-helloYou  node_tests  sketchbook
-novice@ixe04 ~ $ cd node_tests
-novice@ixe04 ~/node_tests $ ls
-test.js
-novice@ixe04 ~/node_tests $ node test.js 
-Hello World
-novice@ixe04 ~/node_tests $ cd 
-novice@ixe04 ~ $ node test.js 
-module.js:338
-    throw err;
-          ^
-Error: Cannot find module '/home/novice/test.js'
-    at Function.Module._resolveFilename (module.js:336:15)
-    at Function.Module._load (module.js:278:25)
-    at Function.Module.runMain (module.js:501:10)
-    at startup (node.js:129:16)
-    at node.js:814:3
-novice@ixe04 ~ $ node node_tests/test.js 
-Hello World
-novice@ixe04 ~ $ 
+novice@ixe05 ~ $ exit
+logout
+Connection to ixe05.local closed.
+nik@DN51sl4c:~$ 
 ```
+
+Now log back in using the `pi` user with the password: `raspberry`.
+
+```shell
+nik@DN51sl4c:~$ ssh pi@ixe05.local
+pi@ixe05.local's password: 
+
+The programs included with the Debian GNU/Linux system are free software;
+the exact distribution terms for each program are described in the
+individual files in /usr/share/doc/*/copyright.
+
+Debian GNU/Linux comes with ABSOLUTELY NO WARRANTY, to the extent
+permitted by applicable law.
+
+Interaction Engine for RPi v0.0.1
+
+Hello, you!
+
+Welcome to the Interaction Engine, a Linux system to help you 
+prototype interactive and connected hardware.
+
+See the built in examples to start your project today!
+Last login: Sat Feb  6 03:42:47 2016
+pi@ixe05 ~ $ 
+```
+
+We can see that this user has many more directories available:
+
+```shell
+pi@ixe05 ~ $ ls
+Desktop    IxE_HTMLParts        Music             Public        Templates
+Documents  ixe_project_creator  node_modules      python_games  Videos
+Downloads  IxE_RGB              Pictures          read.me
+helloYou   IxE_TempSensor       processingJSTest  sketchbook
+```
+
+In here we can see `helloYou` and our `sketchbook` just like in `novice`. Remember though these are different users files, so they are not linked!
+
+There are some more examples like and RGB LED controller and a temperature sensor that uses a potentiometer as a stand in. Check some of them out and try running them!
+
+
+## Creating your own projects
+
+There is also a small program that can create new project built off the `helloYou` example called `ix_project_creator`. This allows you to create a fresh project with all the base files you need for your own interaction designs. Here is how to use it:
+
+Run the `ixe_project_creator` using the `./` (Note: You need to give your new project a name!):
+
+```shell
+pi@ixe05 ~ $ ./ixe_project_creator 
+Usage: ./ixe-project-creator NewProjectName
+pi@ixe05 ~ $ ./ixe_project_creator newProject
+
+pi@ixe05 ~ $ ls
+Desktop    IxE_HTMLParts        Music         processingJSTest  sketchbook
+Documents  ixe_project_creator  newProject    Public            Templates
+Downloads  IxE_RGB              node_modules  python_games      Videos
+helloYou   IxE_TempSensor       Pictures      read.me
+
+pi@ixe05 ~/newProject $ ls
+helloYouSketch.ino  node_modules  package.json  public  README.md  server.js
+```
+
+Using this, you will always be able to have a clean set of starter code with bi-directional communication already set up. This should help get you started building you interaction design much faster than copying other by hand or starting from scratch.
