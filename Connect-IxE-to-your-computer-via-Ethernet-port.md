@@ -8,3 +8,5 @@ Sometimes you may not have access to a wireless network to work on you Interacti
 3. Try pinging your IxE with the `.local` extension:
 `ping ixe05.local`
 
+4. If the ping work, you can `ssh` in just like normal.
+
