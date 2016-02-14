@@ -19,3 +19,6 @@ For Novices
 Post Novice  
 0. Logging in as Pi  
 1. Preview the larger IxE image  
+
+Also
+[Related links]
