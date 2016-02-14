@@ -11,4 +11,4 @@ IxE Workshop
 
 5. [Understanding Hello You](Understanding-Hello-You)
 
-6. [Shutting Down](Shutting-down-your-IxE)
+6. [Logging Out & Shutting Down](Logging-out,-and-Shutting-down-your-IxE)
