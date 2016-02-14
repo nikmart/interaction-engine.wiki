@@ -1,0 +1,1 @@
+[SMS your home temperature](Ixe_Temp_SMS)
