@@ -12,3 +12,5 @@ Updated 03 Feb 2016: [http://interactionengine.stanford.edu/ixe-raspbian/IxE_03F
 MD5: 1dcdca1d634e7796f0c9853a16d5de57
 
 Size: 7.3GB (Use an 8GB SD card)
+
+Follow the directions [here](https://github.com/nikmart/interaction-engine/wiki/Make-your-RPi2-an-IxE) to make your own Raspberry Pi 2 into an Interaction Engine.
