@@ -18,7 +18,8 @@ For Novices
 
 Post Novice  
 0. Logging in as Pi  
-1. Preview the larger IxE image  
+1. Preview the larger IxE image
+2. [Project Ideas](Project Ideas)
 
 Also
 [Related Links](Related Links)
