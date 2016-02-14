@@ -21,4 +21,4 @@ Post Novice
 1. Preview the larger IxE image  
 
 Also
-[(related links)]
+(Related Links)
