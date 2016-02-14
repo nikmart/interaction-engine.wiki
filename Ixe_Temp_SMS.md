@@ -40,8 +40,10 @@ hostname=ixe04
 AuthUser=fakewendyju@gmail.com
 AuthPass=Fzm-Gx6-NKn-7pn
 FromLineOverride=YES
-UseSTARTTLS=YES``` 
+UseSTARTTLS=YES
+``` 
 
+Then, from the command line, this works:
 ```shell
 echo "Hello Wendy" | mail -s "Hello Fake Wendy" wendyju@gmail.com
 ```
