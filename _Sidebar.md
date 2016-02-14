@@ -1,5 +1,6 @@
 IxE Workshop
 
+For Novices
 0. [Unix command review](Unix-introduction-review)
 1. [Hello You Introduction](Hello-You-Introduction)
 
@@ -12,3 +13,7 @@ IxE Workshop
 5. [Understanding Hello You](Understanding-Hello-You)
 
 6. [Logging Out & Shutting Down](Logging-out,-and-Shutting-down-your-IxE)
+
+Post Novice
+0. Logging in as Pi
+1. Preview the larger IxE image
