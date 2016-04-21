@@ -54,3 +54,4 @@ If you find that your keys don't produce the symbol you are looking for ($ - %, 
 
 - run `sudo nano /etc/default/keyboard`
 - replace `XKBLAYOUT="gb"` with `XKBLAYOUT="us"`
+- reboot the Pi using `sudo reboot`
