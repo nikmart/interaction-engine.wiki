@@ -53,4 +53,4 @@ We have found that sometimes the WiFi does not come up after you change the wifi
 If you find that your keys don't produce the symbol you are looking for ($ - %, # - £) that's probably because your keyboard layout is set to UK and your keyboard has a US layout. To change this, 
 
 - run `sudo nano /etc/default/keyboard`
-- replace `XKBLAYOUT="uk"` with `XKBLAYOUT="us"`
+- replace `XKBLAYOUT="gb"` with `XKBLAYOUT="us"`
