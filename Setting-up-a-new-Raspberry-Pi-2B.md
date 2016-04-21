@@ -48,3 +48,9 @@ https://github.com/adafruit/Adafruit-Pi-Finder#adafruit-raspberry-pi-finder
 We have found that sometimes the WiFi does not come up after you change the wifi settings with `occidentalis.txt`. If you boot up and then plug in the wifi, or unplug and plug in the wifi adapter after the system is booted it seems to come back online.
 
 (We think that something is happening in startup where the wifi adapter does not get initialized on startup after we change wifi settings)
+
+### Setting up US keyboard layout
+If you find that your keys don't produce the symbol you are looking for ($ - %, # - £) that's probably because your keyboard layout is set to UK and your keyboard has a US layout. To change this, 
+
+- run sudo nano /etc/default/keyboard
+- replace XKBLAYOUT="uk" with XKBLAYOUT="us"
