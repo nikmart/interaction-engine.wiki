@@ -8,7 +8,7 @@ The Interaction Engine is a framework for prototyping web-connected hardware. We
   
 ## You can download the IxE Raspbian Distribution here:
 
-Updated 03 Feb 2016: [http://hri.stanford.edu/var/www/InteractionEngine/ixe-raspbian/IxE_14APR16.img]  
+Updated 03 Feb 2016: [http://interactionengine.stanford.edu/ixe-raspbian/IxE_14APR16.img]  
 \(You need to install this image onto a microSD card to run it on a Raspberry Pi.\)
 
 MD5: 8a3a13792309c7e1edaad9bce8146c4a
