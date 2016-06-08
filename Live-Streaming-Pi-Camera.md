@@ -10,8 +10,10 @@ cd mjpg-streamer-experimental
 make
 sudo make install
 ```
-5) Make sure the camera is enabled using `raspi-config`: https://www.raspberrypi.org/documentation/usage/camera/README.md  
+5) Make sure the camera is installed and enabled using `raspi-config`: https://www.raspberrypi.org/documentation/usage/camera/README.md  
 6) 
+7) Navigate to the image server by going to `http://<your-pi-hostname>.local:8080` in your browser
+
    
 References:
 https://github.com/jacksonliam/mjpg-streamer
