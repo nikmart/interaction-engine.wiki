@@ -6,7 +6,9 @@ We can use an open source image streamer to live stream the Pi Camera to a web p
 4. Follow instructions to build and install on the GitHub Page
 
    `cd mjpg-streamer-experimental
+
     make
+    
     sudo make install`
    
 
