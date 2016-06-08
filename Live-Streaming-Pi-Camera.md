@@ -18,6 +18,28 @@ export LD_LIBRARY_PATH=.
 ./mjpg_streamer -o "output_http.so -w ./www" -i "input_raspicam.so"
 ```
 7) Navigate to the image server by going to `http://<your-pi-hostname>.local:8080` in your browser  
+**Note that the default is 5 frames per second**
+
+```
+pi@ixe11 ~/mjpg-streamer/mjpg-streamer-experimental $ ./mjpg_streamer -o "output_http.so -w ./www" -i "input_raspicam.so"
+MJPG Streamer Version.: 2.0
+ i: fps.............: 5
+ i: resolution........: 640 x 480
+ i: camera parameters..............:
+
+Sharpness 0, Contrast 0, Brightness 50
+Saturation 0, ISO 400, Video Stabilisation No, Exposure compensation 0
+Exposure Mode 'auto', AWB Mode 'auto', Image Effect 'none'
+Metering Mode 'average', Colour Effect Enabled No with U = 128, V = 128
+Rotation 0, hflip No, vflip No
+ o: www-folder-path...: ./www/
+ o: HTTP TCP port.....: 8080
+ o: username:password.: disabled
+ o: commands..........: enabled
+ i: Starting Camera
+Encoder Buffer Size 81920
+```
+
 
    
 References:
