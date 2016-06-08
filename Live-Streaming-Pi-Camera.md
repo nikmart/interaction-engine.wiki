@@ -11,8 +11,13 @@ make
 sudo make install
 ```
 5) Make sure the camera is installed and enabled using `raspi-config`: https://www.raspberrypi.org/documentation/usage/camera/README.md  
-6) 
-7) Navigate to the image server by going to `http://<your-pi-hostname>.local:8080` in your browser
+6) Start the image server by running the following from the mjpg-experimental folder
+
+```
+export LD_LIBRARY_PATH=.
+./mjpg_streamer -o "output_http.so -w ./www" -i "input_raspicam.so"
+```
+7) Navigate to the image server by going to `http://<your-pi-hostname>.local:8080` in your browser  
 
    
 References:
