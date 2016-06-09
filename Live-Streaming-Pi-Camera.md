@@ -1,5 +1,7 @@
 We can use an open source image streamer to live stream the Pi Camera to a web page. This will allow you to embed a live camera stream into you web page apps.
 
+**If you are using an IxE image after 08 Jun 16, jump to step 6**
+
 1) Install `cmake` using `sudo apt-get install cmake`  
 2) Install `libjpeg-dev` using `sudo apt-get install libjpeg-dev`  
 3) Clone the mjpg-streamer repo from GitHub: https://github.com/jacksonliam/mjpg-streamer  
