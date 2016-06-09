@@ -39,7 +39,33 @@ Rotation 0, hflip No, vflip No
  i: Starting Camera
 Encoder Buffer Size 81920
 ```
+8) You can add options to adjust the image like chaning the frame rate or flipping the video  
+```
+ The following parameters can be passed to this plugin:
 
+ [-fps | --framerate]...: set video framerate, default 5 frame/sec 
+ [-x | --width ]........: width of frame capture, default 640
+ [-y | --height]........: height of frame capture, default 480 
+ [-quality].............: set JPEG quality 0-100, default 85 
+ [-usestills]...........: uses stills mode instead of video mode 
+ [-preview].............: Enable full screen preview
+ 
+ -sh  : Set image sharpness (-100 to 100)
+ -co  : Set image contrast (-100 to 100)
+ -br  : Set image brightness (0 to 100)
+ -sa  : Set image saturation (-100 to 100)
+ -ISO : Set capture ISO
+ -vs  : Turn on video stablisation
+ -ev  : Set EV compensation
+ -ex  : Set exposure mode (see raspistill notes)
+ -awb : Set AWB mode (see raspistill notes)
+ -ifx : Set image effect (see raspistill notes)
+ -cfx : Set colour effect (U:V)
+ -mm  : Set metering mode (see raspistill notes)
+ -rot : Set image rotation (0-359)
+ -hf  : Set horizontal flip
+ -vf  : Set vertical flip
+```
 
    
 References:
