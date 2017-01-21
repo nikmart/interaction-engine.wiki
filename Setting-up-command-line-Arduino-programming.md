@@ -1,5 +1,21 @@
 ### Setting up command line Arduino programming on RPi
 
+Make sure the the Arduino IDE is installed, this is a requirement.
+  
+  ```shell
+  sudo apt-get install arduino
+  ```
+
+You will also need Python Serial 
+
+  ```shell
+  pip install pyserial
+  ```
+
+More info here:
+
+   [https://github.com/sudar/Arduino-Makefile]
+
 This guide will show how to setup a toolchain to compile and upload Arduino programs using the command line
 
 1. Install the `arduino-mk` package
