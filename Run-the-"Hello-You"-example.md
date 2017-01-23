@@ -4,7 +4,7 @@ Let's run the "Hello You" example to see how the webpage served from the IxE int
 
 In this example, we will have a button connected to an Arduino attached to the IxE via a USB cable change the background color of our webpage. Then we can use a button on the webpage to turn an LED on the Arduino on and off.
 
-For this example, we will need this circuit, with the button connected to `pin 5` and the LED connected to `pin 10`.
+For this example, we will need this circuit, with the button connected to `pin 2`. The LED is built in on the board and connected to `pin 13`.
 
 [[images/metroCircuit.png]]
 
