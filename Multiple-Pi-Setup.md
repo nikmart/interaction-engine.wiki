@@ -117,4 +117,4 @@ diskutil unmountDisk /dev/disk3
 sudo dd if=/dev/rdisk3 of=IxE_101015.img bs=1M count=7000
 ```
 
-Where `bs=1M` sets the blacok size to 1MB and `count=7000` means copy 7000 blocks, thus giving you 7000 x 1Mb = 7 Gb (~7.4GB)
+Where `bs=1M` sets the block size to 1MB and `count=7000` means copy 7000 blocks, thus giving you 7000 x 1Mb = 7 Gb (~7.4GB)
