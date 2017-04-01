@@ -106,4 +106,15 @@ ssh pi@ixe-00.local
 
 If the wifi does not work, try to startup without the dongle plugged in or unplug and plug it.
 
-One thing to note is the size of your image and the size of your SD card. The first time I tried this, I copied my expanded OS from a SanDisk 8GB SD card. When I went to load it on a Kingston 8GB SD card the image would not boot. The issue seems to have been that the two SD cards were slightly different sizes and specifically, the SanDisk was a little larger than the Kingston card. I rebuilt my image from the ground up on the Kingston and then was able to clone it to other identical cards without issue. In the future I plan to on expand to the card size -1GB so that everything works on the similar size card.
+One thing to note is the size of your image and the size of your SD card. The first time I tried this, I copied my expanded OS from a SanDisk 8GB SD card. When I went to load it on a Kingston 8GB SD card the image would not boot. The issue seems to have been that the two SD cards were slightly different sizes and specifically, the SanDisk was a little larger than the Kingston card. I rebuilt my image from the ground up on the Kingston and then was able to clone it to other identical cards without issue. In the future, I plan to expand the card size -1GB so that everything works on the similar size card.
+
+### Helpful Hints
+If you only want to backup a portion of the disk you can backup a specific number of bytes using
+
+```sh
+cd ~/Desktop
+diskutil unmountDisk /dev/disk3
+sudo dd if=/dev/rdisk3 of=IxE_101015.img bs=1M count=7000
+```
+
+Where `bs=1M` sets the blacok size to 1MB and `count=7000` means copy 7000 blocks, thus giving you 7000 x 1Mb = 7 Gb (~7.4GB)
