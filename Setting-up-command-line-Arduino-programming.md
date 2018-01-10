@@ -58,10 +58,10 @@ This guide will show how to setup a toolchain to compile and upload Arduino prog
   ```shell
   sudo nano makefile
   ```
-
+  *** NOTE: You will need to check what Arduino type (uno, nano, micro, etc.) you are using as well as what tty port it is on ***
   ```cmake
-  BOARD_TAG = micro
-  ARDUINO_PORT = /dev/ttyACM0
+  BOARD_TAG = uno
+  ARDUINO_PORT = /dev/ttyUSB0
   ARDUINO_LIBS =
   ARDUINO_DIR = /usr/share/arduino
   include ../Arduino.mk
