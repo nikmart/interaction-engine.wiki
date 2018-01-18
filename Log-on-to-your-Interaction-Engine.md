@@ -23,9 +23,13 @@ PING ixe05.local (192.168.2.2): 56 data bytes
 round-trip min/avg/max/stddev = 0.467/0.576/0.720/0.103 ms
 ```
 
-### 2.  Ssh into the IxE.
+### 2.  SSH into the IxE.
+Log in to your Pi using the command `ssh pi@ixe[00].local`
+
+[comment]: <> (
 **Username: `novice`**
 **Password: `ixe`**
+)
 
 ```shell
 nik@Nikolass-MacBook-Pro:~$ ssh novice@ixe05.local
