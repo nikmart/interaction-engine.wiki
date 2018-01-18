@@ -261,10 +261,10 @@ helloYouSketch.ino  package.json  public  README.md  server.js
 pi@ixe05 ~/helloYou $
 ```
 
-Then we will run the webserver using to command `node server.js /dev/ttyACM0`.
+Then we will run the webserver using to command `node server.js /dev/ttyUSB0`.
 
 ```shell
-pi@ixe05 ~/helloYou $ node server.js /dev/ttyACM0
+pi@ixe05 ~/helloYou $ node server.js /dev/ttyUSB0
 listening on *:8000
 ```
 
@@ -283,7 +283,7 @@ At this point, you have hardware controlling the webpage, and the webpage contro
 You should also be able to see the messages in the terminal, like this:
 
 ```shell
-pi@ixe05:~/helloYou $ node server.js /dev/USB0
+pi@ixe05:~/helloYou $ node server.js /dev/ttyUSB0
 listening on *:8000
 a user connected
 a user connected
