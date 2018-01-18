@@ -146,6 +146,9 @@ server.listen(serverPort, function() {
 pi@ixe04 ~/helloYou $ 
 ```
 Let's peek at the client files.
+
+Type `cd public`, then `ls`, then `cat index.html`
+
 ```shell
 pi@ixe04 ~/helloYou $ cd public
 pi@ixe04 ~/helloYou/public $ ls
