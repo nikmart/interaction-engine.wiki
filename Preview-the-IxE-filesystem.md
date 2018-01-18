@@ -250,13 +250,18 @@ Let's try a Hello World with Node.js
 ```shell
 pi@ixe04 ~/sketchbook/helloYouSketch $ cd 
 pi@ixe04 ~ $ ls
-helloYou  node_tests  sketchbook
-pi@ixe04 ~ $ cd node_tests
-pi@ixe04 ~/node_tests $ ls
+helloYou  node_test  sketchbook
+pi@ixe04 ~ $ cd node_test
+pi@ixe04 ~/node_test $ ls
 test.js
-pi@ixe04 ~/node_tests $ node test.js 
+pi@ixe04 ~/node_test $ node test.js 
 Hello World
-pi@ixe04 ~/node_tests $ cd 
+```
+
+If you try to run a file in the wrong folder, it'll give you an error. 
+
+```shell
+pi@ixe04 ~/node_test $ cd 
 pi@ixe04 ~ $ node test.js 
 module.js:338
     throw err;
