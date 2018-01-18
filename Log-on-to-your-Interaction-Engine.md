@@ -26,9 +26,18 @@ round-trip min/avg/max/stddev = 0.467/0.576/0.720/0.103 ms
 ### 2.  SSH into the IxE.
 Log in to your Pi using the command `ssh pi@ixe[00].local` with the password: `raspberry`
 
+When you first log in it will ask you if you want to continue connecting. Say `yes`
+
 ```shell
-nik@Nikolass-MacBook-Pro:~$ ssh pi@ixe05.local
-novice@ixe05.local's password:
+ssh pi@ixe00.local
+The authenticity of host 'ixe00.local (fe80::1216:6c33:ec58:34a5%en0)' can't be established.
+ECDSA key fingerprint is SHA256:Y9S4oMH2H70fz3K/L42Kw39k+zkpyfr0DmGdzBx7SKk.
+Are you sure you want to continue connecting (yes/no)? yes
+```
+After you say yes, type the password `raspberry` and hit Enter. You should see this:
+
+```shell
+Linux ixe00 4.9.59-v7+ #1047 SMP Sun Oct 29 12:19:23 GMT 2017 armv7l
 
 The programs included with the Debian GNU/Linux system are free software;
 the exact distribution terms for each program are described in the
@@ -36,17 +45,12 @@ individual files in /usr/share/doc/*/copyright.
 
 Debian GNU/Linux comes with ABSOLUTELY NO WARRANTY, to the extent
 permitted by applicable law.
+Last login: Wed Jan 17 10:42:03 2018
 
-Interaction Engine for RPi v0.0.1
+SSH is enabled and the default password for the 'pi' user has not been changed.
+This is a security risk - please login as the 'pi' user and type 'passwd' to set a new password.
 
-Hello, you!
-
-Welcome to the Interaction Engine, a Linux system to help you
-prototype interactive and connected hardware.
-
-See the built in examples to start your project today!
-Last login: Thu Jan 21 06:35:13 2016 from fe80::e4d:e9ff:fe98:f384%eth0
-pi@ixe05 ~ $
+pi@ixe00:~ $ 
 ```
 
 Once you are signed in, your terminal will now be the terminal for the IxE. You can tell this by looking at the user and hostname at the beginning of each line, which should now look like:
