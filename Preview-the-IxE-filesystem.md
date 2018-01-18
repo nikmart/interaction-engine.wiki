@@ -1,6 +1,9 @@
 ### 1. Overview 
    Here's an overview of the file structure within the RPi where we're working.
 
+Type `tree -L 3`
+
+
 ```shell
 pi@ixe00:~ $ tree -L 3
 .
