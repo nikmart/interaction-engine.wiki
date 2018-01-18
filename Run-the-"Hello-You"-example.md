@@ -176,55 +176,70 @@ build-micro  helloYouSketch.ino  makefile
 pi@ixe05 ~/sketchbook/helloYouSketch $ make upload
 -------------------------
 Arduino.mk Configuration:
-- [AUTODETECTED]       CURRENT_OS = LINUX
+- [AUTODETECTED]       CURRENT_OS = LINUX 
+- [USER]               ARDUINO_DIR = /usr/share/arduino 
 - [COMPUTED]           ARDMK_DIR = /usr/share/arduino (relative to Common.mk)
-- [USER]               ARDUINO_DIR = /usr/share/arduino
-- [AUTODETECTED]       ARDUINO_VERSION = 105
-- [AUTODETECTED]       ARDUINO_PREFERENCES_PATH = /home/pi/.arduino/preferences.txt
-- [AUTODETECTED]       ARDUINO_SKETCHBOOK = /home/pi/sketchbook (from arduino preferences file)
+- [AUTODETECTED]       ARDUINO_VERSION = 105 
+- [DEFAULT]            ARCHITECTURE =  
+- [DEFAULT]            ARDMK_VENDOR = arduino 
+- [AUTODETECTED]       ARDUINO_PREFERENCES_PATH = /home/pi/.arduino/preferences.txt 
+- [DEFAULT]            ARDUINO_SKETCHBOOK = /home/pi/sketchbook 
 - [BUNDLED]            AVR_TOOLS_DIR = /usr/share/arduino/hardware/tools/avr (in Arduino distribution)
 - [COMPUTED]           ARDUINO_LIB_PATH = /usr/share/arduino/libraries (from ARDUINO_DIR)
-- [DEFAULT]            ARDUINO_CORE_PATH = /usr/share/arduino/hardware/arduino/cores/arduino
-- [COMPUTED]           ARDUINO_VAR_PATH = /usr/share/arduino/hardware/arduino/variants (from ARDUINO_DIR)
-- [COMPUTED]           BOARDS_TXT = /usr/share/arduino/hardware/arduino/boards.txt (from ARDUINO_DIR)
+- [COMPUTED]           ARDUINO_VAR_PATH = /usr/share/arduino/hardware/arduino//variants (from ARDUINO_DIR)
+- [COMPUTED]           BOARDS_TXT = /usr/share/arduino/hardware/arduino//boards.txt (from ARDUINO_DIR)
 - [DEFAULT]            USER_LIB_PATH = /home/pi/sketchbook/libraries (in user sketchbook)
-- [DEFAULT]            PRE_BUILD_HOOK = pre-build-hook.sh
-- [USER]               BOARD_TAG = micro
-- [COMPUTED]           OBJDIR = build-micro (from BOARD_TAG)
+- [DEFAULT]            PRE_BUILD_HOOK = pre-build-hook.sh 
+- [USER]               BOARD_TAG = uno 
+- [COMPUTED]           CORE = arduino (from build.core)
+- [COMPUTED]           VARIANT = standard (from build.variant)
+- [COMPUTED]           OBJDIR = build-uno (from BOARD_TAG)
+- [COMPUTED]           ARDUINO_CORE_PATH = /usr/share/arduino/hardware/arduino//cores/arduino (from ARDUINO_DIR, BOARD_TAG and boards.txt)
 - [DETECTED]           MONITOR_BAUDRATE = 9600  (in sketch)
-- [DEFAULT]            OPTIMIZATION_LEVEL = s
-- [DEFAULT]            MCU_FLAG_NAME = mmcu
-- [DEFAULT]            CFLAGS_STD = -std=gnu99
-- [COMPUTED]           DEVICE_PATH = /dev/ttyACM0 (from MONITOR_PORT)
+- [DEFAULT]            OPTIMIZATION_LEVEL = s 
+- [DEFAULT]            MCU_FLAG_NAME = mmcu 
+- [DEFAULT]            CFLAGS_STD = -std=gnu11 -flto -fno-fat-lto-objects 
+- [DEFAULT]            CXXFLAGS_STD = -std=gnu++11 -fno-threadsafe-statics -flto 
+- [COMPUTED]           DEVICE_PATH = /dev/ttyUSB0 (from MONITOR_PORT)
+- [DEFAULT]            FORCE_MONITOR_PORT =  
 - [AUTODETECTED]       Size utility: AVR-aware for enhanced output
-- [COMPUTED]           BOOTLOADER_PARENT = /usr/share/arduino/hardware/arduino/bootloaders (from ARDUINO_DIR)
+- [COMPUTED]           BOOTLOADER_PARENT = /usr/share/arduino/hardware/arduino//bootloaders (from ARDUINO_DIR)
+- [COMPUTED]           ARDMK_VERSION = 1.5 
+- [COMPUTED]           CC_VERSION = 4.9.2 (avr-gcc)
 -------------------------
-mkdir -p build-micro
+mkdir -p build-uno
+/usr/share/arduino/hardware/tools/avr/bin/avr-g++ -x c++ -include Arduino.h -MMD -c -mmcu=atmega328p -DF_CPU=16000000L -DARDUINO=105  -D__PROG_TYPES_COMPAT__ -I/usr/share/arduino/hardware/arduino//cores/arduino -I/usr/share/arduino/hardware/arduino//variants/standard    -Wall -ffunction-sections -fdata-sections -Os -fpermissive -fno-exceptions -std=gnu++11 -fno-threadsafe-statics -flto helloYouSketch.ino -o build-uno/helloYouSketch.ino.o
+/usr/share/arduino/hardware/tools/avr/bin/avr-gcc -mmcu=atmega328p -Wl,--gc-sections -Os -flto -fuse-linker-plugin -o build-uno/helloYouSketch.elf build-uno/helloYouSketch.ino.o build-uno/libcore.a   -lc -lm 
+/usr/share/arduino/hardware/tools/avr/bin/avr-objcopy -O ihex -R .eeprom build-uno/helloYouSketch.elf build-uno/helloYouSketch.hex
+
+/usr/share/arduino/hardware/tools/avr/bin/avr-size --mcu=atmega328p -C --format=avr build-uno/helloYouSketch.elf
+AVR Memory Usage
+----------------
+Device: atmega328p
+
+Program:    2108 bytes (6.4% Full)
+(.text + .data + .bootloader)
+
+Data:        210 bytes (10.3% Full)
+(.data + .bss + .noinit)
+
+
 make reset
 make[1]: Entering directory '/home/pi/sketchbook/helloYouSketch'
-/usr/bin/ard-reset-arduino --caterina  /dev/ttyACM0
+/usr/bin/ard-reset-arduino  /dev/ttyUSB0
 make[1]: Leaving directory '/home/pi/sketchbook/helloYouSketch'
 make do_upload
 make[1]: Entering directory '/home/pi/sketchbook/helloYouSketch'
-/usr/share/arduino/hardware/tools/avr/../avrdude -q -V -D -p atmega32u4 -C /usr/share/arduino/hardware/tools/avr/../avrdude.conf -c avr109 -b 57600 -P /dev/ttyACM0 \
-		-U flash:w:build-micro/helloYouSketch.hex:i
-
-Connecting to programmer: .
-Found programmer: Id = "CATERIN"; type = S
-    Software Version = 1.0; No Hardware Version given.
-Programmer supports auto addr increment.
-Programmer supports buffered memory access with buffersize=128 bytes.
-
-Programmer supports the following devices:
-    Device code: 0x44
+/usr/share/arduino/hardware/tools/avr/../avrdude -q -V -p atmega328p -C /usr/share/arduino/hardware/tools/avr/../avrdude.conf -D -c arduino -b 115200 -P /dev/ttyUSB0 \
+		-U flash:w:build-uno/helloYouSketch.hex:i
 
 avrdude: AVR device initialized and ready to accept instructions
-avrdude: Device signature = 0x1e9587
-avrdude: reading input file "build-micro/helloYouSketch.hex"
-avrdude: writing flash (5092 bytes):
-avrdude: 5092 bytes of flash written
+avrdude: Device signature = 0x1e950f (probably m328p)
+avrdude: reading input file "build-uno/helloYouSketch.hex"
+avrdude: writing flash (2108 bytes):
+avrdude: 2108 bytes of flash written
 
-avrdude: safemode: Fuses OK (E:FB, H:D8, L:DE)
+avrdude: safemode: Fuses OK (E:00, H:00, L:00)
 
 avrdude done.  Thank you.
 
