@@ -249,7 +249,7 @@ make[1]: Leaving directory '/home/pi/sketchbook/helloYouSketch'
 Now that the Arduino code is uploaded, you should see your LED is off (because it isn't running the Blink sketch anymore). Now, let's connect it to the webserver and our webpage.
 
 ## Running the webserver with node.js
-For this project we are using node.js to create a webserver. Node.js is basically how you run javascript on the server, or server-side javascript. There is a wide community building lot of great open source add on for node.js that make it really easy to do lots of interactive things. For now we will run the webserver and see how our projects works.
+For this project we are using node.js to create a webserver. Node.js is basically how you run javascript on the server, or server-side javascript. There is a wide community building lot of great open source add on for node.js that make it really easy to do lots of interactive things. For now we will run the webserver and see how our projects work.
 
 First we will navigate to the `helloYou` directory that hosts our project.
 
@@ -283,7 +283,7 @@ At this point, you have hardware controlling the webpage, and the webpage contro
 You should also be able to see the messages in the terminal, like this:
 
 ```shell
-pi@ixe05 ~/helloYou $ node server.js /dev/ttyACM0
+pi@ixe05:~/helloYou $ node server.js /dev/USB0
 listening on *:8000
 a user connected
 a user connected
