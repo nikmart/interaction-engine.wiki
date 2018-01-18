@@ -2,47 +2,55 @@
    Here's an overview of the file structure within the RPi where we're working.
 
 ```shell
-novice@ixe04 ~ $ tree -L 3
+pi@ixe00:~ $ tree -L 3
 .
-├── helloYou
-│   ├── helloYouSketch.ino
-│   ├── node_modules
-│   │   ├── express
-│   │   ├── media
-│   │   ├── node-pre-gyp
-│   │   ├── serialport
-│   │   └── socket.io
-│   ├── package.json
-│   ├── public
-│   │   ├── client.js
-│   │   └── index.html
-│   ├── README.md
-│   └── server.js
-├── node_tests
-│   └── test.js
-└── sketchbook
-    ├── Arduino.mk -> /usr/share/arduino/Arduino.mk
-    ├── blink
-    │   ├── blink.ino
-    │   ├── build-micro
-    │   └── makefile
-    ├── helloYouSketch
-    │   ├── build-micro
-    │   ├── helloYouSketch.ino
-    │   └── makefile
-    ├── libraries
-    │   └── readme.txt
-    ├── newProject
-    │   ├── build-micro
-    │   ├── makefile
-    │   └── newSketch.ino
-    └── potSense
-        ├── build-micro
-        ├── makefile
-        └── potSense.ino
+├── Desktop
+│   ├── image.jpg
+│   └── VideoStream.avi
+├── Documents
+│   ├── match5.wav
+│   ├── memorypuzzle_obfuscated.py
+│   ├── memorypuzzle.py
+│   ├── pentomino.py
+│   ├── pinkgirl.png
+│   ├── Plain_Block.png
+│   ├── princess.png
+│   ├── RedSelector.png
+│   ├── Rock.png
+│   ├── Selector.png
+│   ├── simulate.py
+│   ├── slidepuzzle.py
+│   ├── squirrel.png
+│   ├── squirrel.py
+│   ├── Star.png
+│   ├── starPusherLevels.txt
+│   ├── starpusher.py
+│   ├── star_solved.png
+│   ├── star_title.png
+│   ├── tetrisb.mid
+│   ├── tetrisc.mid
+│   ├── tetrominoforidiots.py
+│   ├── tetromino.py
+│   ├── Tree_Short.png
+│   ├── Tree_Tall.png
+│   ├── Tree_Ugly.png
+│   ├── Wall_Block_Tall.png
+│   ├── Wood_Block_Tall.png
+│   └── wormy.py
+├── sketchbook
+│   ├── Arduino.mk -> /usr/share/arduino/Arduino.mk
+│   ├── blink
+│   │   ├── blink.ino
+│   │   ├── build-uno
+│   │   └── makefile
+│   └── helloYou
+│       ├── build-uno
+│       ├── helloYouSketch.ino
+│       └── makefile
+├── Templates
+└── Videos
 
-19 directories, 17 files
-novice@ixe05 ~ $ 
+42 directories, 127 files
 ```
 ### 2. Home directory
 
