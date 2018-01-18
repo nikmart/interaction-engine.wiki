@@ -241,7 +241,7 @@ pi@ixe04 ~/sketchbook $ ls
 Arduino.mk  blink  helloYouSketch  libraries  newProject  potSense
 pi@ixe04 ~/sketchbook $ cd helloYouSketch/
 pi@ixe04 ~/sketchbook/helloYouSketch $ ls
-build-micro  helloYouSketch.ino  makefile
+build-uno  helloYouSketch.ino  makefile
 pi@ixe04 ~/sketchbook/helloYouSketch $ 
 ```
 ### 4. Hello World with Node
