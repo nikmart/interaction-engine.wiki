@@ -55,6 +55,7 @@ pi@ixe00:~ $ tree -L 3
 ### 2. Home directory
 
 Let's look at what is in the home directory
+
 Type `ls`
 
 ```shell
@@ -194,6 +195,10 @@ socket.on('server-msg', function(msg) {
 pi@ixe04 ~/helloYou/public $ 
 ```
 Let's go back out to the home directory and look at our Arduino sketchbook.
+
+Type `cd`, then `cd sketchbook`, then `ls`, then `cd helloYouSketch`, and so on... 
+
+
 ```shell
 pi@ixe04 ~/helloYou/public $ cd
 pi@ixe04 ~ $ cd sketchbook
