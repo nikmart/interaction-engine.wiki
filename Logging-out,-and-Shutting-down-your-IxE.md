@@ -24,7 +24,7 @@ nik@Nikolass-MacBook-Pro:~$
 
 ## Shutting Down your IxE
 
-When you want to shut down your IxE, ot is important that you shut down your IxE properly to avoid damaging the filesystem on the microSD card. To shutdown, use the `halt` command.
+When you want to shut down your IxE, it is important that you shut down your IxE properly to avoid damaging the filesystem on the microSD card. To shutdown, use the `halt` command.
 
 ```shell
 pi@ixe05 ~ $ sudo halt
