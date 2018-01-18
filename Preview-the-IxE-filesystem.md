@@ -54,7 +54,9 @@ pi@ixe00:~ $ tree -L 3
 ```
 ### 2. Home directory
 
-   Let's look at what is in the home directory
+Let's look at what is in the home directory
+Type `ls`
+
 ```shell
 pi@ixe05 ~ $ ls
 helloYou  node_tests  sketchbook
@@ -64,6 +66,8 @@ helloYou  node_tests  sketchbook
 
    Let's look at what is in our main example code directory.
 
+Type `cd helloYou` and then `ls`
+
 ```shell
 pi@ixe04 ~ $ cd helloYou/
 pi@ixe04 ~/helloYou $ ls
@@ -71,6 +75,9 @@ helloYouSketch.ino  node_modules  package.json  public  README.md  server.js
 pi@ixe04 ~/helloYou $ 
 ```
 The heart of the IxE is in server.js, so let's look at that, quickly for now.
+
+Type `cd helloYou`
+
 
 ```shell
 pi@ixe04 ~/helloYou $ cat server.js
