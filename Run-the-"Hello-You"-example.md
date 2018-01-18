@@ -34,28 +34,28 @@ Inside you will see `blink.ino` and `makefile`. ArduinoMK uses `make` to compile
 
 ### 3.  Check port of Arduino board.
 
-To see what port the Arduino is on we can us `ls /dev/tty*` (`*` is a wildcard, giving us al listings with anything after the `*`). In this case, the Arduino Micro we use is usually at `/dev/ttyACM*` where `*` will be a number and most of the time is 0.
+To see what port the Arduino is on we can us `ls /dev/tty*` (`*` is a wildcard, giving us al listings with anything after the `*`). In this case, the Arduino Uno we use is usually at `/dev/ttyUSB*` where `*` will be a number and most of the time is 0.
 
 ```shell
-pi@ixe05 ~/sketchbook/blink $ ls /dev/ttyACM*
-/dev/ttyACM0
+pi@ixe05 ~/sketchbook/blink $ ls /dev/ttyUSB*
+/dev/ttyUSB0
 ```
 
-This tells us that we have a port at `/dev/ttyACM0`, which is our Arduino. We will need to remember this later.
+This tells us that we have a port at `/dev/ttyUSB0`, which is our Arduino. We will need to remember this later.
 
 ### 4.  Check makefile.
 For now, lets just check our `makefile` to make sure to settings are correct.
 
 ```shell
 pi@ixe05 ~/sketchbook/blink $ cat makefile
-BOARD_TAG = micro
-ARDUINO_PORT = /dev/ttyACM0
+BOARD_TAG = uno
+ARDUINO_PORT = /dev/ttyUSB0
 ARDUINO_LIBS =
 ARDUINO_DIR = /usr/share/arduino
 include ../Arduino.mk
 ```
 
-Here we can see that board type is `micro` and the port is set correctly to `/dev/ttyACM0`. We are now ready to compile an upload our code.
+Here we can see that board type is `micro` and the port is set correctly to `/dev/ttyUSB0`. We are now ready to compile an upload our code.
 
 ### 5. Compile Arduino Code
 To compile code, use the command `make`.
