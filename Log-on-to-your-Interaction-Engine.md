@@ -24,15 +24,10 @@ round-trip min/avg/max/stddev = 0.467/0.576/0.720/0.103 ms
 ```
 
 ### 2.  SSH into the IxE.
-Log in to your Pi using the command `ssh pi@ixe[00].local`
-
-[comment]: <> (
-**Username: `novice`**
-**Password: `ixe`**
-)
+Log in to your Pi using the command `ssh pi@ixe[00].local` with the password: `raspberry`
 
 ```shell
-nik@Nikolass-MacBook-Pro:~$ ssh novice@ixe05.local
+nik@Nikolass-MacBook-Pro:~$ ssh pi@ixe05.local
 novice@ixe05.local's password:
 
 The programs included with the Debian GNU/Linux system are free software;
@@ -51,11 +46,11 @@ prototype interactive and connected hardware.
 
 See the built in examples to start your project today!
 Last login: Thu Jan 21 06:35:13 2016 from fe80::e4d:e9ff:fe98:f384%eth0
-novice@ixe05 ~ $
+pi@ixe05 ~ $
 ```
 
 Once you are signed in, your terminal will now be the terminal for the IxE. You can tell this by looking at the user and hostname at the beginning of each line, which should now look like:
 
 ```shell
-novice@ixe05 ~ $
+pi@ixe05 ~ $
 ```
