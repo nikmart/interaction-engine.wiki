@@ -37,6 +37,7 @@ Are you sure you want to continue connecting (yes/no)? yes
 After you say yes, type the password `raspberry` and hit Enter. You should see this:
 
 ```shell
+i@ixe00.local's password:
 Linux ixe00 4.9.59-v7+ #1047 SMP Sun Oct 29 12:19:23 GMT 2017 armv7l
 
 The programs included with the Debian GNU/Linux system are free software;
