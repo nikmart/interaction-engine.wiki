@@ -12,7 +12,7 @@ nik@Nikolass-MacBook-Pro:~$
 ## Logging Out of your IxE (BUT KEEPING THE IXE SERVER RUNNING!)
 When you want to disconnect your local computer's terminal window from your Interaction Engine, but want to keep the IxE server running, we need to run the server.js file using `nohup` before exiting.
 ```shell
-pi@ixe05 ~ $ nohup node helloYou/server.js /dev/ttyACM0 &
+pi@ixe05 ~ $ nohup node helloYou/server.js /dev/ttyUSB0 &
 [1] 9282
 pi@ixe05 ~ $ nohup: ignoring input and appending output to ‘/home/pi/nohup.out’
 pi@ixe05 ~ $ exit
