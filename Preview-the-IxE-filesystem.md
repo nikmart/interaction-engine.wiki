@@ -80,7 +80,7 @@ pi@ixe04 ~/helloYou $
 ```
 The heart of the IxE is in server.js, so let's look at that, quickly for now.
 
-Type `cd helloYou`
+Type `cat server.js`
 
 
 ```shell
