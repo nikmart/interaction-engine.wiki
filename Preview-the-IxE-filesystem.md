@@ -56,7 +56,7 @@ pi@ixe00:~ $ tree -L 3
 
    Let's look at what is in the home directory
 ```shell
-novice@ixe05 ~ $ ls
+pi@ixe05 ~ $ ls
 helloYou  node_tests  sketchbook
 ```
 
@@ -65,15 +65,15 @@ helloYou  node_tests  sketchbook
    Let's look at what is in our main example code directory.
 
 ```shell
-novice@ixe04 ~ $ cd helloYou/
-novice@ixe04 ~/helloYou $ ls
+pi@ixe04 ~ $ cd helloYou/
+pi@ixe04 ~/helloYou $ ls
 helloYouSketch.ino  node_modules  package.json  public  README.md  server.js
-novice@ixe04 ~/helloYou $ 
+pi@ixe04 ~/helloYou $ 
 ```
 The heart of the IxE is in server.js, so let's look at that, quickly for now.
 
 ```shell
-novice@ixe04 ~/helloYou $ cat server.js
+pi@ixe04 ~/helloYou $ cat server.js
 var express = require('express'); // web server application
 var http = require('http');				// http basics
 var app = express();							// instantiate express server
@@ -132,14 +132,14 @@ serial.on('data', function(data) {
 server.listen(serverPort, function() {
     console.log('listening on *:%s', serverPort);
 });
-novice@ixe04 ~/helloYou $ 
+pi@ixe04 ~/helloYou $ 
 ```
 Let's peek at the client files.
 ```shell
-novice@ixe04 ~/helloYou $ cd public
-novice@ixe04 ~/helloYou/public $ ls
+pi@ixe04 ~/helloYou $ cd public
+pi@ixe04 ~/helloYou/public $ ls
 client.js  index.html
-novice@ixe04 ~/helloYou/public $ cat index.html
+pi@ixe04 ~/helloYou/public $ cat index.html
 <!doctype html>
 <html>
     <head>
@@ -156,7 +156,7 @@ novice@ixe04 ~/helloYou/public $ cat index.html
         <script src="client.js"></script>
     </body>
 </html>
-novice@ixe04 ~/helloYou/public $ cat client.js
+pi@ixe04 ~/helloYou/public $ cat client.js
 var socket = io();
 
 // send out LedOn message over socket
@@ -184,33 +184,33 @@ socket.on('server-msg', function(msg) {
             break;
     }
 });
-novice@ixe04 ~/helloYou/public $ 
+pi@ixe04 ~/helloYou/public $ 
 ```
 Let's go back out to the home directory and look at our Arduino sketchbook.
 ```shell
-novice@ixe04 ~/helloYou/public $ cd
-novice@ixe04 ~ $ cd sketchbook
-novice@ixe04 ~/sketchbook $ ls
+pi@ixe04 ~/helloYou/public $ cd
+pi@ixe04 ~ $ cd sketchbook
+pi@ixe04 ~/sketchbook $ ls
 Arduino.mk  blink  helloYouSketch  libraries  newProject  potSense
-novice@ixe04 ~/sketchbook $ cd helloYouSketch/
-novice@ixe04 ~/sketchbook/helloYouSketch $ ls
+pi@ixe04 ~/sketchbook $ cd helloYouSketch/
+pi@ixe04 ~/sketchbook/helloYouSketch $ ls
 build-micro  helloYouSketch.ino  makefile
-novice@ixe04 ~/sketchbook/helloYouSketch $ 
+pi@ixe04 ~/sketchbook/helloYouSketch $ 
 ```
 ### 4. Hello World with Node
 
 Let's try a Hello World with Node.js
 ```shell
-novice@ixe04 ~/sketchbook/helloYouSketch $ cd 
-novice@ixe04 ~ $ ls
+pi@ixe04 ~/sketchbook/helloYouSketch $ cd 
+pi@ixe04 ~ $ ls
 helloYou  node_tests  sketchbook
-novice@ixe04 ~ $ cd node_tests
-novice@ixe04 ~/node_tests $ ls
+pi@ixe04 ~ $ cd node_tests
+pi@ixe04 ~/node_tests $ ls
 test.js
-novice@ixe04 ~/node_tests $ node test.js 
+pi@ixe04 ~/node_tests $ node test.js 
 Hello World
-novice@ixe04 ~/node_tests $ cd 
-novice@ixe04 ~ $ node test.js 
+pi@ixe04 ~/node_tests $ cd 
+pi@ixe04 ~ $ node test.js 
 module.js:338
     throw err;
           ^
@@ -220,7 +220,7 @@ Error: Cannot find module '/home/novice/test.js'
     at Function.Module.runMain (module.js:501:10)
     at startup (node.js:129:16)
     at node.js:814:3
-novice@ixe04 ~ $ node node_tests/test.js 
+pi@ixe04 ~ $ node node_tests/test.js 
 Hello World
-novice@ixe04 ~ $ 
+pi@ixe04 ~ $ 
 ```
