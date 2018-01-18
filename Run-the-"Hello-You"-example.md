@@ -55,7 +55,7 @@ ARDUINO_DIR = /usr/share/arduino
 include ../Arduino.mk
 ```
 
-Here we can see that board type is `micro` and the port is set correctly to `/dev/ttyUSB0`. We are now ready to compile an upload our code.
+Here we can see that board type is `uno` and the port is set correctly to `/dev/ttyUSB0`. We are now ready to compile an upload our code.
 
 ### 5. Compile Arduino Code
 To compile code, use the command `make`.
@@ -64,30 +64,40 @@ To compile code, use the command `make`.
 pi@ixe05 ~/sketchbook/blink $ make
 -------------------------
 Arduino.mk Configuration:
-- [AUTODETECTED]       CURRENT_OS = LINUX
+- [AUTODETECTED]       CURRENT_OS = LINUX 
+- [USER]               ARDUINO_DIR = /usr/share/arduino 
 - [COMPUTED]           ARDMK_DIR = /usr/share/arduino (relative to Common.mk)
-- [USER]               ARDUINO_DIR = /usr/share/arduino
-- [AUTODETECTED]       ARDUINO_VERSION = 105
-- [AUTODETECTED]       ARDUINO_PREFERENCES_PATH = /home/pi/.arduino/preferences.txt
-- [AUTODETECTED]       ARDUINO_SKETCHBOOK = /home/pi/sketchbook (from arduino preferences file)
+- [AUTODETECTED]       ARDUINO_VERSION = 105 
+- [DEFAULT]            ARCHITECTURE =  
+- [DEFAULT]            ARDMK_VENDOR = arduino 
+- [AUTODETECTED]       ARDUINO_PREFERENCES_PATH = /home/pi/.arduino/preferences.txt 
+- [DEFAULT]            ARDUINO_SKETCHBOOK = /home/pi/sketchbook 
 - [BUNDLED]            AVR_TOOLS_DIR = /usr/share/arduino/hardware/tools/avr (in Arduino distribution)
 - [COMPUTED]           ARDUINO_LIB_PATH = /usr/share/arduino/libraries (from ARDUINO_DIR)
-- [DEFAULT]            ARDUINO_CORE_PATH = /usr/share/arduino/hardware/arduino/cores/arduino
-- [COMPUTED]           ARDUINO_VAR_PATH = /usr/share/arduino/hardware/arduino/variants (from ARDUINO_DIR)
-- [COMPUTED]           BOARDS_TXT = /usr/share/arduino/hardware/arduino/boards.txt (from ARDUINO_DIR)
+- [COMPUTED]           ARDUINO_VAR_PATH = /usr/share/arduino/hardware/arduino//variants (from ARDUINO_DIR)
+- [COMPUTED]           BOARDS_TXT = /usr/share/arduino/hardware/arduino//boards.txt (from ARDUINO_DIR)
 - [DEFAULT]            USER_LIB_PATH = /home/pi/sketchbook/libraries (in user sketchbook)
-- [DEFAULT]            PRE_BUILD_HOOK = pre-build-hook.sh
-- [USER]               BOARD_TAG = micro
-- [COMPUTED]           OBJDIR = build-micro (from BOARD_TAG)
-- [ASSUMED]            MONITOR_BAUDRATE = 9600
-- [DEFAULT]            OPTIMIZATION_LEVEL = s
-- [DEFAULT]            MCU_FLAG_NAME = mmcu
-- [DEFAULT]            CFLAGS_STD = -std=gnu99
-- [COMPUTED]           DEVICE_PATH = /dev/ttyACM0 (from MONITOR_PORT)
+- [DEFAULT]            PRE_BUILD_HOOK = pre-build-hook.sh 
+- [USER]               BOARD_TAG = uno 
+- [COMPUTED]           CORE = arduino (from build.core)
+- [COMPUTED]           VARIANT = standard (from build.variant)
+- [COMPUTED]           OBJDIR = build-uno (from BOARD_TAG)
+- [COMPUTED]           ARDUINO_CORE_PATH = /usr/share/arduino/hardware/arduino//cores/arduino (from ARDUINO_DIR, BOARD_TAG and boards.txt)
+- [ASSUMED]            MONITOR_BAUDRATE = 9600 
+- [DEFAULT]            OPTIMIZATION_LEVEL = s 
+- [DEFAULT]            MCU_FLAG_NAME = mmcu 
+- [DEFAULT]            CFLAGS_STD = -std=gnu11 -flto -fno-fat-lto-objects 
+- [DEFAULT]            CXXFLAGS_STD = -std=gnu++11 -fno-threadsafe-statics -flto 
+- [COMPUTED]           DEVICE_PATH = /dev/ttyUSB0 (from MONITOR_PORT)
+- [DEFAULT]            FORCE_MONITOR_PORT =  
 - [AUTODETECTED]       Size utility: AVR-aware for enhanced output
-- [COMPUTED]           BOOTLOADER_PARENT = /usr/share/arduino/hardware/arduino/bootloaders (from ARDUINO_DIR)
+- [COMPUTED]           BOOTLOADER_PARENT = /usr/share/arduino/hardware/arduino//bootloaders (from ARDUINO_DIR)
+- [COMPUTED]           ARDMK_VERSION = 1.5 
+- [COMPUTED]           CC_VERSION = 4.9.2 (avr-gcc)
 -------------------------
-mkdir -p build-micro
+mkdir -p build-uno
+/usr/share/arduino/hardware/tools/avr/bin/avr-objcopy -j .eeprom --set-section-flags=.eeprom='alloc,load' \
+	--no-change-warnings --change-section-lma .eeprom=0 -O ihex build-uno/blink.elf build-uno/blink.eep
 ```
 
 This compiles the code and will give errors if there are some. This is actualy all the same output you would get if you used your Arduino IDE in verbose mode and looked at all the output in the bottom window.
