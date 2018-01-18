@@ -194,6 +194,11 @@ pi@ixe04 ~/helloYou/public $ cat index.html
         <script src="client.js"></script>
     </body>
 </html>
+```
+
+Type `cat client.js`
+
+```shell
 pi@ixe04 ~/helloYou/public $ cat client.js
 var socket = io();
 
