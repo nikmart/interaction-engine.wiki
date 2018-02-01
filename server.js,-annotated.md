@@ -12,10 +12,12 @@ var serialport = require('serialport');	// serial library
 ```
 **_Variable declaration._** 
 <p>Note:
+
 * the invocation of 'express', which is a server application, 
 * the attachment of the http library, which make it a webserver, 
 * the attachment of the websocket library, which connects this server to our client,
 * the use of the serialport, which connects the RPi to the Arduino
+
 ```javascript
 // use express to create the simple webapp
 app.use(express.static('public'));		// find pages in public directory
