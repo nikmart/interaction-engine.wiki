@@ -62,7 +62,7 @@ Let's look at what is in the home directory
 Type `ls`
 
 ```shell
-pi@ixe05 ~ $ ls
+pi@ixe00 ~ $ ls
 helloYou  node_tests  sketchbook
 ```
 
@@ -73,10 +73,10 @@ helloYou  node_tests  sketchbook
 Type `cd helloYou` and then `ls`
 
 ```shell
-pi@ixe04 ~ $ cd helloYou/
-pi@ixe04 ~/helloYou $ ls
+pi@ixe00 ~ $ cd helloYou/
+pi@ixe00 ~/helloYou $ ls
 helloYouSketch.ino  node_modules  package.json  public  README.md  server.js
-pi@ixe04 ~/helloYou $ 
+pi@ixe00 ~/helloYou $ 
 ```
 The heart of the IxE is in server.js, so let's look at that, quickly for now.
 
@@ -84,13 +84,13 @@ Type `cat server.js`
 
 
 ```shell
-pi@ixe04 ~/helloYou $ cat server.js
+pi@ixe00 ~/helloYou $ cat server.js
 /*
 server.js
 
 Author: Nikolas Martelaro (nmartelaro@gmail.com)
 
-Purpose: This is the server that runs the web aplicaiton and the serial
+Purpose: This is the server that runs the web application and the serial
 communication with the microcontroller. Messaging to the microcontroller is done
 using serial. Messaging to the webapp is done using WebSocket.
 
@@ -113,7 +113,7 @@ var Readline = SerialPort.parsers.Readline; // read serial data as lines
 // use express to create the simple webapp
 app.use(express.static('public')); // find pages in public directory
 
-// check to make sure that the user provides the serial port for the arduino
+// check to make sure that the user provides the serial port for the Arduino
 // when running the server
 if (!process.argv[2]) {
   console.error('Usage: node ' + process.argv[1] + ' SERIAL_PORT');
@@ -167,17 +167,17 @@ io.on('connect', function(socket) {
   });
 });
 //----------------------------------------------------------------------------//
-pi@ixe04 ~/helloYou $ 
+pi@ixe00 ~/helloYou $ 
 ```
 Let's peek at the client files.
 
 Type `cd public`, then `ls`, then `cat index.html`
 
 ```shell
-pi@ixe04 ~/helloYou $ cd public
-pi@ixe04 ~/helloYou/public $ ls
+pi@ixe00 ~/helloYou $ cd public
+pi@ixe00 ~/helloYou/public $ ls
 client.js  index.html
-pi@ixe04 ~/helloYou/public $ cat index.html
+pi@ixe00 ~/helloYou/public $ cat index.html
 <!doctype html>
 <html>
     <head>
@@ -199,7 +199,7 @@ pi@ixe04 ~/helloYou/public $ cat index.html
 Type `cat client.js`
 
 ```shell
-pi@ixe04 ~/helloYou/public $ cat client.js
+pi@ixe00 ~/helloYou/public $ cat client.js
 var socket = io();
 
 // send out LedOn message over socket
@@ -227,7 +227,7 @@ socket.on('server-msg', function(msg) {
             break;
     }
 });
-pi@ixe04 ~/helloYou/public $ 
+pi@ixe00 ~/helloYou/public $ 
 ```
 Let's go back out to the home directory and look at our Arduino sketchbook.
 
@@ -235,34 +235,34 @@ Type `cd`, then `cd sketchbook`, then `ls`, then `cd helloYouSketch`, and so on.
 
 
 ```shell
-pi@ixe04 ~/helloYou/public $ cd
-pi@ixe04 ~ $ cd sketchbook
-pi@ixe04 ~/sketchbook $ ls
+pi@ixe00 ~/helloYou/public $ cd
+pi@ixe00 ~ $ cd sketchbook
+pi@ixe00 ~/sketchbook $ ls
 Arduino.mk  blink  helloYouSketch  libraries  newProject  potSense
-pi@ixe04 ~/sketchbook $ cd helloYouSketch/
-pi@ixe04 ~/sketchbook/helloYouSketch $ ls
+pi@ixe00 ~/sketchbook $ cd helloYouSketch/
+pi@ixe00 ~/sketchbook/helloYouSketch $ ls
 build-uno  helloYouSketch.ino  makefile
-pi@ixe04 ~/sketchbook/helloYouSketch $ 
+pi@ixe00 ~/sketchbook/helloYouSketch $ 
 ```
 ### 4. Hello World with Node
 
 Let's try a Hello World with Node.js
 ```shell
-pi@ixe04 ~/sketchbook/helloYouSketch $ cd 
-pi@ixe04 ~ $ ls
+pi@ixe00 ~/sketchbook/helloYouSketch $ cd 
+pi@ixe00 ~ $ ls
 helloYou  node_test  sketchbook
-pi@ixe04 ~ $ cd node_test
-pi@ixe04 ~/node_test $ ls
+pi@ixe00 ~ $ cd node_test
+pi@ixe00 ~/node_test $ ls
 test.js
-pi@ixe04 ~/node_test $ node test.js 
+pi@ixe00 ~/node_test $ node test.js 
 Hello World
 ```
 
 If you try to run a file in the wrong folder, it'll give you an error. 
 
 ```shell
-pi@ixe04 ~/node_test $ cd 
-pi@ixe04 ~ $ node test.js 
+pi@ixe00 ~/node_test $ cd 
+pi@ixe00 ~ $ node test.js 
 module.js:338
     throw err;
           ^
@@ -272,7 +272,7 @@ Error: Cannot find module '/home/novice/test.js'
     at Function.Module.runMain (module.js:501:10)
     at startup (node.js:129:16)
     at node.js:814:3
-pi@ixe04 ~ $ node node_tests/test.js 
+pi@ixe00 ~ $ node node_tests/test.js 
 Hello World
-pi@ixe04 ~ $ 
+pi@ixe00 ~ $ 
 ```
