@@ -48,7 +48,7 @@ function ledOFF() {
 
 **_CLIENT INPUT_** This changes the background color of the webpage based on messages from the IxE server.
 
-```
+```js
 // read the data from the message that the server sent and change the
 // background of the webpage based on the data in the message
 socket.on('server-msg', function(msg) {
