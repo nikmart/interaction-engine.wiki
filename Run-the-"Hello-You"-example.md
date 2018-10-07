@@ -1,6 +1,6 @@
-Let's run the "Hello You" example to see how the webpage served from the IxE interacts with hardware connected to the IxE and visa versa.
+Let's run the "Hello You" example to see how the webpage served from the IxE interacts with hardware connected to the IxE and vice-versa.
 
-###1. Build Arduino circuit on breadboard.
+## 1. Build Arduino circuit on the breadboard.
 
 In this example, we will have a button connected to an Arduino attached to the IxE via a USB cable change the background color of our webpage. Then we can use a button on the webpage to turn an LED on the Arduino on and off.
 
@@ -8,8 +8,8 @@ For this example, we will need this circuit, with the button connected to `pin 2
 
 [[images/metroCircuit.png]]
 
-### 2.  Find Arduino sketch file
-With the circuit built, we will need to program the Arduino. You can do this with your laptop and Arduino IDE if you want. But for now, we would like to show you a tool for compiling and uploading code from the command line called ArduinoMK. This is useful for doing over the air updates to your code and means you don't have to unplug or uninstall your Arduino each time you want to change the firmware. This is really nice when you have it embedded into a project.
+## 2.  Find Arduino sketch file
+With the circuit built, we will need to program the Arduino. You can do this with your laptop and Arduino IDE if you want. But for now, we would like to show you a tool for compiling and uploading code from the command line called ArduinoMK. This is useful for doing over the air updates to your code and means you don't have to unplug or uninstall your Arduino each time you want to change the firmware. This is really nice when you have it embedded in a project.
 
 For now, we will just upload prebuilt code.
 
@@ -34,7 +34,7 @@ Inside you will see `blink.ino` and `makefile`. ArduinoMK uses `make` to compile
 
 ### 3.  Check port of Arduino board.
 
-To see what port the Arduino is on we can us `ls /dev/tty*` (`*` is a wildcard, giving us al listings with anything after the `*`). In this case, the Arduino Uno we use is usually at `/dev/ttyUSB*` where `*` will be a number and most of the time is 0.
+To see what port the Arduino is on we can use `ls /dev/tty*` (`*` is a wildcard, giving us al listings with anything after the `*`). In this case, the Arduino Uno we use is usually at `/dev/ttyUSB*` where `*` will be a number and most of the time is 0.
 
 ```shell
 pi@ixe05 ~/sketchbook/blink $ ls /dev/ttyUSB*
@@ -44,7 +44,7 @@ pi@ixe05 ~/sketchbook/blink $ ls /dev/ttyUSB*
 This tells us that we have a port at `/dev/ttyUSB0`, which is our Arduino. We will need to remember this later.
 
 ### 4.  Check makefile.
-For now, lets just check our `makefile` to make sure to settings are correct.
+For now, let's just check our `makefile` to make sure to settings are correct.
 
 ```shell
 pi@ixe05 ~/sketchbook/blink $ cat makefile
@@ -100,10 +100,10 @@ mkdir -p build-uno
 	--no-change-warnings --change-section-lma .eeprom=0 -O ihex build-uno/blink.elf build-uno/blink.eep
 ```
 
-This compiles the code and will give errors if there are some. This is actualy all the same output you would get if you used your Arduino IDE in verbose mode and looked at all the output in the bottom window.
+This compiles the code and will give errors if there are some. This is actually all the same output you would get if you used your Arduino IDE in verbose mode and looked at all the output in the bottom window.
 
 ### 6. Flash the Arduino hardware with the compiled Arduino Blink sketch
-Now, lets upload the code using `make upload`.
+Now, let's upload the code using `make upload`.
 
 ```shell
 pi@ixe05 ~/sketchbook/blink $ make upload
@@ -166,7 +166,7 @@ make[1]: Leaving directory '/home/pi/sketchbook/blink'
 If everything works, you should see the above output and your Arduino to should flash while programming and then start to blink the LED once per second.
 
 ### 7. Flash the Arduino hardware with the compiled Arduino helloYou sketch
-Now that we know the Arduino is working and we can upload code (which also means our USB communication is working!) lets upload the `helloYou` sketch.
+Now that we know the Arduino is working and we can upload code (which also means our USB communication is working!) let's upload the `helloYou` sketch.
 
 ```shell
 pi@ixe05 ~/sketchbook/blink $ cd ..
@@ -249,9 +249,9 @@ make[1]: Leaving directory '/home/pi/sketchbook/helloYouSketch'
 Now that the Arduino code is uploaded, you should see your LED is off (because it isn't running the Blink sketch anymore). Now, let's connect it to the webserver and our webpage.
 
 ## Running the webserver with node.js
-For this project we are using node.js to create a webserver. Node.js is basically how you run javascript on the server, or server-side javascript. There is a wide community building lot of great open source add on for node.js that make it really easy to do lots of interactive things. For now we will run the webserver and see how our projects work.
+For this project, we are using node.js to create a webserver. Node.js is basically how you run javascript on the server or server-side javascript. There is a wide community building lot of great open source add-on for node.js that make it really easy to do lots of interactive things. For now, we will run the webserver and see how our projects work.
 
-First we will navigate to the `helloYou` directory that hosts our project.
+First, we will navigate to the `helloYou` directory that hosts our project.
 
 ```shell
 pi@ixe05 ~/sketchbook/helloYouSketch $ cd
@@ -261,7 +261,7 @@ helloYouSketch.ino  package.json  public  README.md  server.js
 pi@ixe05 ~/helloYou $
 ```
 
-Then we will run the webserver using to command `node server.js /dev/ttyUSB0`.
+Then we will run the webserver using the command `node server.js /dev/ttyUSB0`.
 
 ```shell
 pi@ixe05 ~/helloYou $ node server.js /dev/ttyUSB0
@@ -270,7 +270,7 @@ listening on *:8000
 
 If everything is working, you should see a message in the terminal that the webserver is listening on port 8000.
 
-Now, you can go to you web browser and type your '[hostname]:8000' in the address bar.
+Now, you can go to your web browser and type your '[hostname]:8000' in the address bar.
 
 For me, the address is "ixe05.local:8000"
 
