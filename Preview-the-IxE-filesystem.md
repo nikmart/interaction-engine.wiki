@@ -90,7 +90,7 @@ server.js
 
 Author: Nikolas Martelaro (nmartelaro@gmail.com)
 
-Purpose: This is the server that runs the web application and the serial
+Purpose: This is the server that runs the web aplicaiton and the serial
 communication with the microcontroller. Messaging to the microcontroller is done
 using serial. Messaging to the webapp is done using WebSocket.
 
@@ -113,7 +113,7 @@ var Readline = SerialPort.parsers.Readline; // read serial data as lines
 // use express to create the simple webapp
 app.use(express.static('public')); // find pages in public directory
 
-// check to make sure that the user provides the serial port for the Arduino
+// check to make sure that the user provides the serial port for the arduino
 // when running the server
 if (!process.argv[2]) {
   console.error('Usage: node ' + process.argv[1] + ' SERIAL_PORT');
