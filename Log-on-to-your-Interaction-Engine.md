@@ -57,5 +57,5 @@ pi@ixe00:~ $
 Once you are signed in, your terminal will now be the terminal for the IxE. You can tell this by looking at the user and hostname at the beginning of each line, which should now look like:
 
 ```shell
-pi@ixe05 ~ $
+pi@ixe00 ~ $
 ```
