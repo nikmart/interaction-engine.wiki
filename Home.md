@@ -8,14 +8,13 @@ The Interaction Engine is a framework for prototyping web-connected hardware. We
   
 ## You can download the IxE Raspbian Distribution here:
 
-Updated 14 APR 2016: [http://interactionengine.stanford.edu/ixe-raspbian/IxE_14APR16.img]  
-\(You need to install this image onto a microSD card to run it on a Raspberry Pi.\)
+*Updated 2018-09-17*: [https://www.dropbox.com/s/mpze4pfnctkjxth/ixe_2018-09-17.img.zip?dl=0](https://www.dropbox.com/s/mpze4pfnctkjxth/ixe_2018-09-17.img.zip?dl=0)
 
-MD5: 8a3a13792309c7e1edaad9bce8146c4a
+MD5: `1a13b82722d71c64a866e231ccbe2652`
 
-Size: 7.3GB (Use an 8GB SD card)
+File Size: 4.77 GB (14.73 GB uncompressed, use a 16 GB SD card)
 
-Follow the directions [here](https://github.com/nikmart/interaction-engine/wiki/Make-your-RPi2-an-IxE) to make your own Raspberry Pi 2 into an Interaction Engine.
+Follow the directions [here](https://github.com/nikmart/interaction-engine/wiki/Make-your-RPi2-an-IxE) to make your own Raspberry Pi 2/3 into an Interaction Engine.
 
 ## References
 The Interaction Engine takes inspiration from many places. Specifically, we build upon the model of Satellite CCRMA [https://ccrma.stanford.edu/~eberdahl/Satellite/] for using physical computing tools with single-board Linux computers.
