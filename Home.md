@@ -8,7 +8,7 @@ The Interaction Engine is a framework for prototyping web-connected hardware. We
   
 ## You can download the IxE Raspbian Distribution here:
 
-*Updated 2018-09-17*: [https://www.dropbox.com/s/wrc1am2p97we0ux/ixe_2018-09-17.img.zip?dl=0)
+*Updated 2018-09-17*: [https://www.dropbox.com/s/wrc1am2p97we0ux/ixe_2018-09-17.img.zip?dl=0](https://www.dropbox.com/s/wrc1am2p97we0ux/ixe_2018-09-17.img.zip?dl=0)
 
 MD5: `1a13b82722d71c64a866e231ccbe2652`
 
