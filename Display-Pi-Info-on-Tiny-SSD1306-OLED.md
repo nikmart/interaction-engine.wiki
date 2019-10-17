@@ -26,7 +26,7 @@ wget https://gist.githubusercontent.com/nikmart/5f62efd1ee9d7cb4653dfcd3c14ed2b1
 
 
 # References
-1. OLED: [https://www.amazon.com/gp/product/B0761LV1SD/ref=ppx_yo_dt_b_asin_title_o02_s00?ie=UTF8&psc=1]
-1. Wiring and software instructions: [https://www.raspberrypi-spy.co.uk/2018/04/i2c-oled-display-module-with-raspberry-pi/]
+1. OLED: [https://www.amazon.com/gp/product/B0761LV1SD/ref=ppx_yo_dt_b_asin_title_o02_s00?ie=UTF8&psc=1](https://www.amazon.com/gp/product/B0761LV1SD/ref=ppx_yo_dt_b_asin_title_o02_s00?ie=UTF8&psc=1)
+1. Wiring and software instructions: [https://www.raspberrypi-spy.co.uk/2018/04/i2c-oled-display-module-with-raspberry-pi/](https://www.raspberrypi-spy.co.uk/2018/04/i2c-oled-display-module-with-raspberry-pi/)
 1. Running a program on startup: [https://www.dexterindustries.com/howto/run-a-program-on-your-raspberry-pi-at-startup/](https://www.dexterindustries.com/howto/run-a-program-on-your-raspberry-pi-at-startup/)
 
