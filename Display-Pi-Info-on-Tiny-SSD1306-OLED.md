@@ -15,7 +15,7 @@ We will use a tiny $5 I2C OLED display and a simple Python script to show us the
     * Pin 5 (SCL) --- SCL  
     * Pin 7 (BCM4)--- VCC (+3.3V)  
     * Pin 9 (GND) --- GND  
-We are using Pin 7 (BCM4) as our power source. From my testing, running the full fill on the board from Amazon draws 0.22mA. thanks to [Wendy Ju](http://wendyju.com/) for suggesting this!
+We are using Pin 7 (BCM4) as our power source. From my testing, running the full fill on the board from Amazon draws 0.22mA. Thanks to [Wendy Ju](http://wendyju.com/) for suggesting this!
 
 1. Follow the instructions [here](https://www.raspberrypi-spy.co.uk/2018/04/i2c-oled-display-module-with-raspberry-pi/) to install the software packages, download the Adafruit SSD1306 library, and try the `stats.py` example.
 
