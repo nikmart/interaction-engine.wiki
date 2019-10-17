@@ -9,7 +9,15 @@ We will use a tiny $5 I2C OLED display and a simple Python script to show us the
 * 4 x M/F Jumper Wires
 
 ## Instructions
-1. Follow the instructions [here](https://www.raspberrypi-spy.co.uk/2018/04/i2c-oled-display-module-with-raspberry-pi/) for wiring the display (+3.3V, GND, SCL, SDA), install the software packages, download the Adafruit SSD1306 library, and try the `stats.py` example.
+1. Wire the Pi pins to the display as follows:
+    * **(PI)**   -------   **(OLED)**  
+    * Pin 3 (SDA) --- SDA  
+    * Pin 5 (SCL) --- SCL  
+    * Pin 7 (BCM4)--- VCC (+3.3V)  
+    * Pin 9 (GND) --- GND  
+We are using Pin 7 (BCM4) as our power source. From my testing, running the full fill on the board from Amazon draws 0.22mA.
+
+1. Follow the instructions [here](https://www.raspberrypi-spy.co.uk/2018/04/i2c-oled-display-module-with-raspberry-pi/) to install the software packages, download the Adafruit SSD1306 library, and try the `stats.py` example.
 
 1. Once you have the display working correctly, we will change the stats to show us the Hostname, IP address, and MAC address by downloading [`display_pi_info.py`](https://gist.github.com/nikmart/5f62efd1ee9d7cb4653dfcd3c14ed2b1) using  
 ```shell
