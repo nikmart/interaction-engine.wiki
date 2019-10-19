@@ -38,7 +38,7 @@ If you feel like the script is using too much CPU and you would prefer to run on
 1. Add the following line to your `cron` jobs using `crontab -e`  
     `* * * * * python3 /home/pi/display_pi_info.py >/dev/null 2>&1`
 
-Now the screen should update every minute and only run the code once. This means that you will not use much CPU. It does however seem to have the side effect that screen will blink every minute off and then display. I am not sure why this happens and you might prefer to use a bit of CPU ad just let the screen update without turning off.
+Now the screen should update every minute and only run the code once. This means that you will not use much CPU. It does however seem to have the side effect that screen will blink off every minute and then display. This can be a little annoying. I think this happens because you reload the library every time the file runs and this may drop BCM 4 low. You might prefer to use a bit of CPU and just let the screen update without turning off and using the `while` loop from the original setting. Setting a higher `sleep` time will lower CPU usage. I found that with 10 sconds sleep I only used 1.6% CPU every so often when monitoring with `top`. That was fine for me since I prefer that the display doesn't blink.
 
 
 # References
