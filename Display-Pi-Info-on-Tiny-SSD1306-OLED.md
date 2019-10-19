@@ -21,7 +21,7 @@ We are using Pin 7 (BCM4) as our power source. From my testing, running the full
 
 1. Once you have the display working correctly, we will change the stats to show us the Hostname, IP address, and MAC address by downloading [`display_pi_info.py`](https://gist.github.com/nikmart/5f62efd1ee9d7cb4653dfcd3c14ed2b1) using  
 ```shell
-wget https://gist.githubusercontent.com/nikmart/5f62efd1ee9d7cb4653dfcd3c14ed2b1/raw/9c3a8c1e40584ec844698bc299798ba0833ec19c/display_pi_info.py
+wget https://gist.githubusercontent.com/nikmart/5f62efd1ee9d7cb4653dfcd3c14ed2b1/raw/3c90c1caa97276c6d4b3cb696bd46db6e7099502/display_pi_info.py
 ```
 3. Add a startup command to `rc.local` to run the program when you Pi boots up  
     1.`sudo nano /etc/rc.local`  
