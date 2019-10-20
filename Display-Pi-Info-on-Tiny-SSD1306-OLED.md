@@ -2,7 +2,7 @@
 Ever get stuck trying to figure out the hostname, IP address, or MAC address of your Interaction Engine Pi without needing to use ethernet or plug in a monitor? Wouldn't it be nice if the Pi could just tell you it's info on it's own? Well, if we add some simple hardware and software we can make it so our Pi will tell you it's information (or anything else you might want)!
 
 # Solution
-We will use a tiny $5 I2C OLED display and a simple Python script to show us the Hostname, IP address, and MAC address.
+We will use a tiny $5 I2C OLED display and a simple Python script to show us the Hostname, IP address, and MAC address. The script we will use to drive the display will allow for hot swaping of the display so you can plug it in before you boot or after you have started your pi (if you run the script at startup like shown below).
 
 ## Parts
 * 1 x [SSD1306 Compatible 128x32 OLED](https://www.amazon.com/gp/product/B0761LV1SD/ref=ppx_yo_dt_b_asin_title_o02_s00?ie=UTF8&psc=1): 
@@ -21,7 +21,7 @@ We are using Pin 7 (BCM4) as our power source. From my testing, running the full
 
 1. Once you have the display working correctly, we will change the stats to show us the Hostname, IP address, and MAC address by downloading [`display_pi_info.py`](https://gist.github.com/nikmart/5f62efd1ee9d7cb4653dfcd3c14ed2b1) using  
 ```shell
-wget https://gist.githubusercontent.com/nikmart/5f62efd1ee9d7cb4653dfcd3c14ed2b1/raw/3c90c1caa97276c6d4b3cb696bd46db6e7099502/display_pi_info.py
+wget https://gist.githubusercontent.com/nikmart/5f62efd1ee9d7cb4653dfcd3c14ed2b1/raw/c8935625011fe843191d369cb7df2e82cdbd5414/display_pi_info.py
 ```
 3. Add a startup command to `rc.local` to run the program when you Pi boots up  
     1.`sudo nano /etc/rc.local`  
@@ -30,15 +30,6 @@ wget https://gist.githubusercontent.com/nikmart/5f62efd1ee9d7cb4653dfcd3c14ed2b1
     1. `Ctrl-x` and `y` to save the file
     1. `sudo reboot` to try it out
 1. Once you reboot, you should see that the data displays. The IP won't display immediately because it needs to connected to the network. Give it a few seconds and it should update. This will also update if you change the IP while you are using it.
-
-## Advanced Option - scheduling with `cron`
-If you feel like the script is using too much CPU and you would prefer to run once and then update, you can schedule the script to run as a `cron` job every minute. To do this:
-
-1. Edit `display_pi_info.py` to not have a `while` loop and instead only run the code once. Then
-1. Add the following line to your `cron` jobs using `crontab -e`  
-    `* * * * * python3 /home/pi/display_pi_info.py >/dev/null 2>&1`
-
-Now the screen should update every minute and only run the code once. This means that you will not use much CPU. It does however seem to have the side effect that screen will blink off every minute and then display. This can be a little annoying. I think this happens because you reload the library every time the file runs and this may drop BCM 4 low. You might prefer to use a bit of CPU and just let the screen update without turning off and using the `while` loop from the original setting. Setting a higher `sleep` time will lower CPU usage. I found that with 10 sconds sleep I only used 1.6% CPU every so often when monitoring with `top`. That was fine for me since I prefer that the display doesn't blink.
 
 
 # References
